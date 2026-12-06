@@ -51,7 +51,7 @@ python3 -m http.server 8080
 # open http://localhost:8080
 ```
 
-## Notes
+## Notes hj
 
 - All paths are **relative**, so it works under a repo sub-path (`/rbi-2027-planner/`) or on a custom domain.
 - Progress is per browser/device and per URL. Use Export/Import JSON to move it between devices.
