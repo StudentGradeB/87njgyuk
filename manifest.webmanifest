@@ -3,7 +3,7 @@
   "name": "RBI 2027 Study Command Center",
   "short_name": "RBI 2027",
   "description": "Offline-first RBI Grade A & Grade B 2027 study planner",
-  "start_url": "./index.html?source=pwa",
+  "start_url": "/87njgyuk/index.html?source=pwa",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
