@@ -298,6 +298,12 @@
       border: 1px solid var(--border);
     }
 
+    .btn-today-chip.is-today {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
     .date-meta-sub {
       font-size: 12px;
       color: var(--text-subtle);
@@ -797,6 +803,39 @@
       font-weight: 600;
       margin-top: 10px;
     }
+
+    /* ---- Mobile header: two-row layout so nothing gets crushed ---- */
+    @media (max-width: 599px) {
+      .app-header { padding: 8px 12px; }
+      .header-inner {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr) auto auto;
+        grid-template-rows: auto auto;
+        column-gap: 8px;
+        row-gap: 2px;
+        align-items: center;
+      }
+      /* flatten wrappers so the pieces can be placed on the grid directly */
+      .brand, .brand > div:last-child, .header-actions { display: contents; }
+
+      .brand-logo { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+      .brand-title { grid-column: 2; grid-row: 1; font-size: 15px; line-height: 1.2; }
+      .brand-sub {
+        grid-column: 2; grid-row: 2;
+        font-size: 11px; line-height: 1.3;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .btn-header { grid-column: 3; grid-row: 1; width: 34px; height: 34px; padding: 0; justify-content: center; }
+      .btn-header span { display: none; }
+      .btn-icon[onclick*="toggleTheme"] { grid-column: 4; grid-row: 1; }
+      .readiness-pill { grid-column: 3 / span 2; grid-row: 2; justify-self: end; padding: 3px 9px; font-size: 11px; white-space: nowrap; }
+    }
+    @media (max-width: 340px) {
+      .header-inner { grid-template-columns: 32px minmax(0, 1fr) auto auto; column-gap: 6px; }
+      .brand-logo { width: 32px; height: 32px; font-size: 12px; }
+      .brand-title { font-size: 13px; letter-spacing: -0.02em; }
+      .btn-header, .btn-icon[onclick*="toggleTheme"] { width: 32px; height: 32px; }
+    }
   </style>
 </head>
 <body>
@@ -814,7 +853,7 @@
 
       <div class="header-actions">
         <span id="readiness-pill" class="readiness-pill">0% Ready</span>
-        <button class="btn-header" onclick="openSetupModal()" title="Backup & Install PWA">
+        <button class="btn-header" onclick="openSetupModal()" title="Backup & Install PWA" aria-label="App and Backup">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
@@ -1456,10 +1495,23 @@
     let selectedDate = getInitialDate();
     let selectedWeek = getWeekForDate(selectedDate);
 
+    function getRealToday() {
+      return toISO(new Date());
+    }
+
     function getInitialDate() {
-      const today = toISO(new Date());
+      const today = getRealToday();
       if (today >= START_DATE && today <= END_DATE) return today;
-      return START_DATE;
+      return today > END_DATE ? END_DATE : START_DATE;
+    }
+
+    // Label for the chip next to the date. Only says "Today" when the selected day really is today.
+    function getTodayChipLabel() {
+      const today = getRealToday();
+      if (selectedDate === today) return 'Today';
+      if (today < START_DATE) return 'Day 1'; // plan hasn't started yet; the banner explains
+      if (today > END_DATE) return 'Latest';
+      return '\u21A9 Today';
     }
 
     function loadState() {
@@ -1684,8 +1736,9 @@
       const pct = total ? Math.round((done / total) * 100) : 0;
       document.getElementById('readiness-pill').textContent = `${pct}% Ready`;
 
-      const dGradeA = diffDays(selectedDate, '2027-01-18');
-      const dGradeB = diffDays(selectedDate, '2027-04-01');
+      const nowIso = getRealToday();
+      const dGradeA = diffDays(nowIso, '2027-01-18');
+      const dGradeB = diffDays(nowIso, '2027-04-01');
       const gAStr = dGradeA > 0 ? `Grade A: ${dGradeA}d` : dGradeA === 0 ? 'Grade A Today' : 'Grade A Done';
       const gBStr = dGradeB > 0 ? `Grade B P1: ${dGradeB}d` : 'Grade B P1 Window';
       document.getElementById('header-sub').textContent = `${gAStr} • ${gBStr}`;
@@ -1732,7 +1785,7 @@
             <div class="date-nav-center">
               <div class="date-title-row">
                 <h2 class="date-title">${formatDisplayDate(selectedDate)}</h2>
-                <button class="btn-today-chip" onclick="jumpToToday()">Today</button>
+                <button class="btn-today-chip ${selectedDate === getRealToday() ? 'is-today' : ''}" onclick="jumpToToday()">${getTodayChipLabel()}</button>
               </div>
               <div class="date-meta-sub">Week ${getWeekForDate(selectedDate)} of 16 • ${doneCount}/${dayTasks.length} Topics (${doneH}/${totalH}h)</div>
             </div>
@@ -1754,6 +1807,10 @@
           <div class="progress-track">
             <div class="progress-fill" style="width:${pct}%"></div>
           </div>
+
+          ${getRealToday() < START_DATE && selectedDate === START_DATE ? `
+            <div class="milestone-box">🚀 Your plan starts ${diffDays(getRealToday(), START_DATE) === 1 ? 'tomorrow' : 'in ' + diffDays(getRealToday(), START_DATE) + ' days'} (${formatDisplayDate(START_DATE)}). This is Day 1 — nothing is overdue yet.</div>
+          ` : ''}
 
           ${selectedDate === '2027-01-18' ? `
             <div class="milestone-box">🎯 RBI Grade A CBT Exam Day (Jan 18, 2027) — Treat as your real benchmark checkpoint!</div>
