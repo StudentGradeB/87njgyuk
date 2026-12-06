@@ -55,3 +55,15 @@ python3 -m http.server 8080
 
 - All paths are **relative**, so it works under a repo sub-path (`/rbi-2027-planner/`) or on a custom domain.
 - Progress is per browser/device and per URL. Use Export/Import JSON to move it between devices.
+
+## Troubleshooting: "already installed" / no Install option
+
+Installed apps are identified by the `id` in `manifest.webmanifest` (this app: `rbi-grade-ab-2027-study-planner`).
+If you host several PWAs on the same `username.github.io`, every app **must** have a different `id`, and each should live in its own repo (its own sub-path).
+
+If Chrome still says it is installed:
+1. Uninstall the old copy: long-press the home-screen icon, then *Uninstall* (or Chrome menu, *Apps*).
+2. In Chrome open the site, tap the lock icon, *Site settings*, *Clear & reset*. This also clears saved progress, so **Export JSON first**.
+3. Reload the page twice (the first load installs the service worker), then menu, *Install app*.
+
+Cloning this for another app? Change `id`, `name`, `short_name`, the `CACHE_NAME` prefix in `sw.js`, and the `localStorage` key.

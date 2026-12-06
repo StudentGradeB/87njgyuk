@@ -2,7 +2,7 @@
  * Strategy: precache the app shell on install, serve cache-first, refresh in background.
  * To ship an update: bump CACHE_VERSION. Users' progress lives in localStorage and is NOT touched.
  */
-const CACHE_VERSION = "v1.0.2";
+const CACHE_VERSION = "v1.0.3";
 const CACHE_NAME = `rbi-2027-${CACHE_VERSION}`;
 
 const APP_SHELL = [
@@ -28,7 +28,9 @@ const APP_SHELL = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.all(APP_SHELL.map((u) => cache.add(new Request(u, { cache: "reload" })))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -54,6 +56,16 @@ self.addEventListener("fetch", (event) => {
           return res;
         })
         .catch(() => caches.match("./index.html"))
+    );
+    return;
+  }
+
+  // Manifest: network-first so any identity/icon change is picked up, cached copy as offline fallback
+  if (new URL(req.url).pathname.endsWith("manifest.webmanifest")) {
+    event.respondWith(
+      fetch(req, { cache: "reload" })
+        .then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(req, copy)); return res; })
+        .catch(() => caches.match(req))
     );
     return;
   }
