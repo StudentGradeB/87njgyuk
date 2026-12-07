@@ -2,7 +2,7 @@
  * Strategy: precache the app shell on install, serve cache-first, refresh in background.
  * To ship an update: bump CACHE_VERSION. Users' progress lives in localStorage and is NOT touched.
  */
-const CACHE_VERSION = "v1.0.3";
+const CACHE_VERSION = "v1.0.4";
 const CACHE_NAME = `rbi-2027-${CACHE_VERSION}`;
 
 const APP_SHELL = [

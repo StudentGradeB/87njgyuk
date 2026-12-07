@@ -1434,7 +1434,7 @@
     /*************************************************************************
      * 4. LOCALSTORAGE STATE INITIALIZATION & CAPACITY DISTRIBUTION
      *************************************************************************/
-    const STORAGE_KEY = 'rbi_2027_offline_pwa_v2';
+    const STORAGE_KEY = 'rbi_2027_offline_pwa_v3';
 
     function buildInitialState() {
       const tasks = [];
@@ -1444,40 +1444,51 @@
         const weekTopics = CURRICULUM.filter((item) => item.w === wk.week);
         const days = getDateList(wk.start, wk.end).map((iso) => ({
           iso,
-          cap: getDayProfile(iso, PRESET_HOLIDAYS).weight,
-          used: 0
+          cap: getDayProfile(iso, PRESET_HOLIDAYS).weight
         }));
-
-        const totalHours = weekTopics.reduce((acc, t) => acc + t.h, 0);
         const totalCap = days.reduce((acc, d) => acc + d.cap, 0);
 
-        weekTopics.forEach((item) => {
-          let bestIdx = 0;
-          let maxRemaining = -Infinity;
+        // Group by subject preserving exact curriculum order, and fill days sequentially (Day 1 -> Day 7)
+        const subjects = [...new Set(weekTopics.map((t) => t.s))];
 
-          for (let i = 0; i < days.length; i++) {
-            const targetLoad = (days[i].cap / totalCap) * totalHours;
-            const remaining = targetLoad - days[i].used;
-            if (remaining > maxRemaining) {
-              maxRemaining = remaining;
-              bestIdx = i;
+        subjects.forEach((subj) => {
+          const subjTopics = weekTopics.filter((t) => t.s === subj);
+          const subjHours = subjTopics.reduce((acc, t) => acc + t.h, 0);
+
+          // Cumulative target hours by end of each day i for this subject
+          let cumCap = 0;
+          const cumTargets = days.map((d) => {
+            cumCap += d.cap;
+            return (cumCap / totalCap) * subjHours;
+          });
+
+          let dayIdx = 0;
+          let cumAssigned = 0;
+
+          subjTopics.forEach((item) => {
+            // Advance dayIdx sequentially when current day's cumulative target is reached
+            while (
+              dayIdx < days.length - 1 &&
+              cumAssigned >= cumTargets[dayIdx] - 1e-6
+            ) {
+              dayIdx++;
             }
-          }
 
-          days[bestIdx].used += item.h;
+            tasks.push({
+              id: `topic_${idx++}`,
+              week: wk.week,
+              phase: wk.phase,
+              subject: item.s,
+              title: item.t,
+              hours: item.h,
+              assignedDate: days[dayIdx].iso,
+              completed: false,
+              completedDate: null,
+              carriedOver: false,
+              revisionsDone: []
+            });
 
-          tasks.push({
-            id: `topic_${idx++}`,
-            week: wk.week,
-            phase: wk.phase,
-            subject: item.s,
-            title: item.t,
-            hours: item.h,
-            assignedDate: days[bestIdx].iso,
-            completed: false,
-            completedDate: null,
-            carriedOver: false,
-            revisionsDone: []
+            cumAssigned += item.h;
           });
         });
       });
