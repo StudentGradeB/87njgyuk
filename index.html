@@ -215,7 +215,7 @@
         <div class="brand-logo">RBI</div>
         <div style="min-width:0;">
           <div class="brand-title">RBI 2027 Command Center</div>
-          <div id="header-sub" class="brand-sub">Grade A: Jan 18 • Grade B P1: Apr 1</div>
+          <div id="header-sub" class="brand-sub">Grade A: Jan 18 • P1 ~Feb 10 • P2 ~Mar 16</div>
         </div>
       </div>
 
@@ -303,7 +303,7 @@
 
       <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--text-muted);">
         <div class="section-label">Host on GitHub Pages & Install on Phone</div>
-        <p><strong>Strict Capacity Mode Active:</strong> Travel days (Mon/Fri) are strictly capped at <strong>2.5h</strong>, Weekdays (Tue–Thu) at <strong>6.0h</strong>, and Weekends/Holidays at <strong>13.0h</strong> across all subjects combined.</p>
+        <p><strong>Strict Capacity Mode Active:</strong> Travel days (Mon/Fri) are strictly capped at <strong>2.5h</strong>, Regular/1st/3rd Sat/Tue–Thu at <strong>6.0h</strong>, and <strong>2nd & 4th Saturdays, Sundays & Kerala Bank Holidays</strong> at <strong>13.0h</strong> (Jan 1 is NOT a holiday).</p>
         <ol style="padding-left:18px;display:flex;flex-direction:column;gap:5px;">
           <li>Upload all files to your GitHub repo and enable <strong>Settings → Pages → main / (root)</strong>.</li>
           <li>Open your GitHub Pages URL on your phone while online once.</li>
@@ -341,11 +341,14 @@
     const START_DATE = '2026-12-07';
     const END_DATE = '2027-03-31';
 
-    const PRESET_HOLIDAYS = {
-      '2026-12-25': 'holiday',
-      '2027-01-01': 'holiday',
-      '2027-01-26': 'holiday',
-      '2027-03-14': 'holiday'
+    const KERALA_BANK_HOLIDAYS = {
+      '2026-12-25': 'holiday', // Christmas
+      '2027-01-02': 'holiday', // Mannam Jayanthi
+      '2027-01-26': 'holiday', // Republic Day
+      '2027-03-06': 'holiday', // Maha Sivarathri
+      '2027-03-10': 'holiday', // Id-ul-Fitr (Ramzan)
+      '2027-03-25': 'holiday', // Maundy Thursday
+      '2027-03-26': 'holiday'  // Good Friday
     };
 
     const WEEKS_META = [
@@ -731,20 +734,40 @@
       return arr;
     }
 
+    function getNthSaturdayIso(year, month, n) {
+      const first = new Date(year, month - 1, 1);
+      const offset = (6 - first.getDay() + 7) % 7;
+      const day = 1 + offset + (n - 1) * 7;
+      const candidate = new Date(year, month - 1, day);
+      if (candidate.getMonth() !== month - 1) return null;
+      return toISO(candidate);
+    }
+
+    function isSecondOrFourthSaturday(iso) {
+      const d = parseISO(iso);
+      if (d.getDay() !== 6) return false;
+      const s2 = getNthSaturdayIso(d.getFullYear(), d.getMonth() + 1, 2);
+      const s4 = getNthSaturdayIso(d.getFullYear(), d.getMonth() + 1, 4);
+      return iso === s2 || iso === s4;
+    }
+
     function getDefaultDayType(iso) {
-      if (PRESET_HOLIDAYS[iso]) return PRESET_HOLIDAYS[iso];
+      if (KERALA_BANK_HOLIDAYS[iso]) return KERALA_BANK_HOLIDAYS[iso];
       const dow = parseISO(iso).getDay();
-      if (dow === 0 || dow === 6) return 'weekend';
-      if (dow === 1 || dow === 5) return 'travel';
-      return 'weekday';
+      if (dow === 0) return 'weekend'; // Sunday
+      if (dow === 6) {
+        return isSecondOrFourthSaturday(iso) ? 'weekend' : 'weekday';
+      }
+      if (dow === 1 || dow === 5) return 'travel'; // Mon & Fri travel days
+      return 'weekday'; // Tue–Thu
     }
 
     function getDayProfile(iso, overrides) {
       const type = (overrides && overrides[iso]) ? overrides[iso] : getDefaultDayType(iso);
-      if (type === 'weekend') return { type: 'weekend', label: 'Weekend 13h', weight: 13.0 };
-      if (type === 'holiday') return { type: 'holiday', label: 'Holiday 13h', weight: 13.0 };
+      if (type === 'weekend') return { type: 'weekend', label: 'Off Day (2nd/4th Sat & Sun) 13h', weight: 13.0 };
+      if (type === 'holiday') return { type: 'holiday', label: 'Kerala Bank Holiday 13h', weight: 13.0 };
       if (type === 'travel') return { type: 'travel', label: 'Travel Day 2.5h', weight: 2.5 };
-      return { type: 'weekday', label: 'Weekday 6h', weight: 6.0 };
+      return { type: 'weekday', label: 'Working / Study Day 6h', weight: 6.0 };
     }
 
     function getWeekForDate(iso) {
@@ -752,7 +775,7 @@
       return found ? found.week : 1;
     }
 
-    const STORAGE_KEY = 'rbi_2027_offline_pwa_v4';
+    const STORAGE_KEY = 'rbi_2027_offline_pwa_v5_kerala';
 
     function buildInitialState() {
       const tasks = [];
@@ -760,11 +783,12 @@
 
       const allDays = getDateList(START_DATE, END_DATE).map((iso) => ({
         iso,
-        cap: getDayProfile(iso, PRESET_HOLIDAYS).weight,
+        cap: getDayProfile(iso, KERALA_BANK_HOLIDAYS).weight,
         used: 0
       }));
 
-      function interleaveInOrder(items) {
+      // Preserve exact subject topic order while cycling subjects sequentially
+      function orderSubjectsInSequence(items) {
         const bySubj = {};
         const subjOrder = [];
         items.forEach((it) => {
@@ -782,8 +806,8 @@
         return ordered;
       }
 
-      const phase1Items = interleaveInOrder(CURRICULUM.filter((c) => c.w <= 8));
-      const phase2Items = interleaveInOrder(CURRICULUM.filter((c) => c.w >= 9));
+      const phase1Items = orderSubjectsInSequence(CURRICULUM.filter((c) => c.w <= 8));
+      const phase2Items = orderSubjectsInSequence(CURRICULUM.filter((c) => c.w >= 9));
 
       let dayCursor = 0;
 
@@ -794,7 +818,7 @@
         orderedItems.forEach((item) => {
           while (
             dayCursor < allDays.length - 1 &&
-            allDays[dayCursor].used + item.h > allDays[dayCursor].cap + 0.01
+            allDays[dayCursor].used + item.h > allDays[dayCursor].cap + 1e-6
           ) {
             dayCursor++;
           }
@@ -820,7 +844,7 @@
       scheduleBlock(phase1Items, START_DATE);
       scheduleBlock(phase2Items, '2027-02-01');
 
-      return { tasks, habits: {}, dayOverrides: { ...PRESET_HOLIDAYS }, darkMode: false };
+      return { tasks, habits: {}, dayOverrides: { ...KERALA_BANK_HOLIDAYS }, darkMode: false };
     }
 
     let appState = loadState();
@@ -1064,10 +1088,10 @@
 
           <div class="day-type-bar">
             <select class="day-type-select ${prof.type}" onchange="changeDayType('${selectedDate}', this.value)" aria-label="Day Capacity Type">
-              <option value="weekday" ${prof.type === 'weekday' ? 'selected' : ''}>Weekday 6h (Tue–Thu)</option>
+              <option value="weekday" ${prof.type === 'weekday' ? 'selected' : ''}>Weekday / Non-Off Sat 6h</option>
               <option value="travel" ${prof.type === 'travel' ? 'selected' : ''}>Travel Day 2.5h (Mon/Fri)</option>
-              <option value="weekend" ${prof.type === 'weekend' ? 'selected' : ''}>Weekend 13h (Sat–Sun)</option>
-              <option value="holiday" ${prof.type === 'holiday' ? 'selected' : ''}>Holiday 13h (Leave/Festival)</option>
+              <option value="weekend" ${prof.type === 'weekend' ? 'selected' : ''}>2nd/4th Sat & Sun 13h</option>
+              <option value="holiday" ${prof.type === 'holiday' ? 'selected' : ''}>Kerala Bank Holiday 13h</option>
             </select>
             <span style="font-size:12px;font-weight:700;color:var(--emerald);">${pct}% Completed</span>
           </div>
@@ -1085,9 +1109,9 @@
           <section class="alert-banner">
             <div>
               <div class="alert-title">${pastOverdue.length} Incomplete Topic(s) Carried Over from Past Days</div>
-              <div class="alert-desc">Move unchecked backlog into your next Saturday/Sunday 13h weekend slots.</div>
+              <div class="alert-desc">Move unchecked backlog into your next 13h off-day slots.</div>
             </div>
-            <button class="btn-amber" onclick="pushIncompleteToWeekend(true)">Push Backlog to Weekend</button>
+            <button class="btn-amber" onclick="pushIncompleteToWeekend(true)">Push Backlog to Off Day</button>
           </section>
         ` : ''}
 
@@ -1144,7 +1168,7 @@
             <span class="section-label">Today's Syllabus Targets</span>
             ${dayTasks.some((t) => !t.completed) ? `
               <button class="btn-outline" onclick="pushIncompleteToWeekend(false)">
-                <span>Push Incomplete to Weekend →</span>
+                <span>Push Incomplete to Off Day →</span>
               </button>
             ` : ''}
           </div>
@@ -1270,28 +1294,28 @@
           title: 'December 2026',
           tag: 'Weeks 1–4 • Phase 1 Core Base',
           desc: 'Number System, Simplification, Arithmetic Core, Basic Reasoning, Grammar Granth & Aug–Sep GK',
-          milestone: 'Strictly respects 2.5h Travel Days & 6h Weekdays'
+          milestone: '2.5h Travel • 6h Work/Study • 13h 2nd/4th Sat, Sun & Kerala Bank Holidays'
         },
         {
           ym: '2027-01',
           title: 'January 2027',
           tag: 'Weeks 5–8 • Grade A Exam & Prelims Push',
           desc: 'Arithmetic, DI, Puzzles & Seating, Perfection 11 & Oct–Nov + Static GK Catch-up',
-          milestone: '🎯 Jan 18: RBI Grade A Exam • Remaining Prelims spillover finishes early Feb'
+          milestone: '🎯 Jan 18: RBI Grade A Exam • Jan 1 is a normal day • Jan 2 & Jan 26 Kerala bank holidays'
         },
         {
           ym: '2027-02',
           title: 'February 2027',
           tag: 'Weeks 9–12 • Notification & Phase 2 Launch',
-          desc: 'Finishes final Prelims topics (~Feb 6), then ESI, Finance, Management & Prelims Mocks',
-          milestone: '📢 Feb 1: RBI Grade B 2027 Notification'
+          desc: 'Finishes final Prelims topics (~Feb 10), then ESI, Finance, Management & Prelims Mocks',
+          milestone: '📢 Feb 1: RBI Grade B 2027 Notification • Phase 1 finishes ~Feb 10'
         },
         {
           ym: '2027-03',
           title: 'March 2027',
-          tag: 'Weeks 13–16 • Phase 2 Done (~Mar 14) & Final Sprint',
-          desc: 'Completes all Phase 2 topics by mid-March, leaving 2.5 weeks purely for Mocks & Revision',
-          milestone: '🏁 Mar 31: Full Prelims + Phase 2 Revision Complete • Apr 1: Grade B Phase 1'
+          tag: 'Weeks 13–16 • Phase 2 Done (~Mar 16) & Final Sprint',
+          desc: 'Completes all Phase 2 topics by ~Mar 16, leaving ~2 weeks purely for Mocks & Revision',
+          milestone: '🏁 Mar 31: Prelims + Phase 2 Revision Complete • Apr 1: Grade B Phase 1'
         }
       ];
 
@@ -1436,7 +1460,7 @@
     }
     function executeReset() {
       appState = buildInitialState(); applyTheme(); saveState(); closeSetupModal(); renderApp();
-      showToast('All progress reset to initial strict-capacity schedule.');
+      showToast('All progress reset to Kerala bank & 2nd/4th Sat schedule.');
     }
     function exportProgressJSON() {
       const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
