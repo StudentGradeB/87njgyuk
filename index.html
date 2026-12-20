@@ -79,948 +79,216 @@
       --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overscroll-behavior-y: contain;
+      background-color: var(--bg); color: var(--text); line-height: 1.45;
+      min-height: 100vh; display: flex; flex-direction: column; overscroll-behavior-y: contain;
     }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
 
-    button, input, select {
-      font-family: inherit;
-      color: inherit;
-    }
+    .app-header { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 16px; }
+    .header-inner { max-width: 780px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo { width: 36px; height: 36px; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .brand-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--text-subtle); font-weight: 500; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .readiness-pill { padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .btn-header { padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 600; background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); display: inline-flex; align-items: center; gap: 5px; }
+    .btn-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); }
 
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
+    .main-container { flex: 1; width: 100%; max-width: 780px; margin: 0 auto; padding: 16px 16px 96px; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm); }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-subtle); }
 
-    /* Header */
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
-    }
+    .progress-track { width: 100%; height: 8px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--emerald); border-radius: 999px; transition: width 0.25s ease; }
 
-    .header-inner {
-      max-width: 780px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .date-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .date-nav-center { text-align: center; }
+    .date-title-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .date-title { font-size: 17px; font-weight: 700; }
+    .btn-today-chip { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 7px; background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+    .btn-today-chip.is-today { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .date-meta-sub { font-size: 12px; color: var(--text-subtle); margin-top: 3px; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .day-type-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .day-type-select { padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; border: 1px solid var(--border-strong); background: var(--surface-alt); color: var(--text); }
+    .day-type-select.travel { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .day-type-select.weekend, .day-type-select.holiday { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .day-type-select.weekday { background: var(--sky-soft); color: var(--sky); border-color: var(--sky-border); }
 
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      letter-spacing: 0.4px;
-      flex-shrink: 0;
-    }
+    .alert-banner { background: var(--amber-soft); border: 1px solid var(--amber-border); border-radius: var(--radius-lg); padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .alert-title { font-size: 13px; font-weight: 700; color: var(--amber); }
+    .alert-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .btn-amber { padding: 8px 14px; border-radius: 10px; background: var(--amber); color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .btn-outline { padding: 7px 12px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border-strong); font-size: 12px; font-weight: 600; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { padding: 9px 14px; border-radius: 10px; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; }
+    .btn-emerald { padding: 7px 12px; border-radius: 10px; background: var(--emerald); color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
 
-    .brand-title {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .habits-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 600px) { .habits-grid { grid-template-columns: 1fr 1fr; } }
+    .habit-item { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border-radius: var(--radius-md); background: var(--surface-alt); border: 1px solid var(--border); cursor: pointer; user-select: none; }
+    .habit-item.checked { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .checkbox-box { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--border-strong); background: var(--surface); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; color: #fff; }
+    .checkbox-box.checked { background: var(--emerald); border-color: var(--emerald); }
+    .habit-label { font-size: 13px; font-weight: 600; }
+    .habit-sub { font-size: 11px; color: var(--text-subtle); margin-top: 2px; }
 
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-subtle);
-      font-weight: 500;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .readiness-pill {
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border: 1px solid var(--emerald-border);
-    }
-
-    .btn-header {
-      padding: 7px 11px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .btn-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-    }
-
-    /* Main Container */
-    .main-container {
-      flex: 1;
-      width: 100%;
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 16px 16px 96px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .section-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-subtle);
-    }
-
-    /* Progress Bar */
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--surface-alt);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--emerald);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .progress-fill.primary {
-      background: var(--primary);
-    }
-
-    /* Date Navigator */
-    .date-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .date-nav-center {
-      text-align: center;
-    }
-
-    .date-title-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .date-title {
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .btn-today-chip {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 7px;
-      background: var(--surface-alt);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-    }
-
-    .btn-today-chip.is-today {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: var(--primary-border);
-    }
-
-    .date-meta-sub {
-      font-size: 12px;
-      color: var(--text-subtle);
-      margin-top: 3px;
-    }
-
-    .day-type-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .day-type-select {
-      padding: 6px 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-alt);
-      color: var(--text);
-    }
-
-    .day-type-select.travel {
-      background: var(--amber-soft);
-      color: var(--amber);
-      border-color: var(--amber-border);
-    }
-
-    .day-type-select.weekend, .day-type-select.holiday {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border-color: var(--emerald-border);
-    }
-
-    .day-type-select.weekday {
-      background: var(--sky-soft);
-      color: var(--sky);
-      border-color: var(--sky-border);
-    }
-
-    /* Alert Banner */
-    .alert-banner {
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-border);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .alert-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--amber);
-    }
-
-    .alert-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .btn-amber {
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: var(--amber);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .btn-outline {
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border-strong);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-primary {
-      padding: 9px 14px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .btn-emerald {
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: var(--emerald);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* Habits Grid */
-    .habits-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    @media (min-width: 600px) {
-      .habits-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .habit-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: var(--radius-md);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      user-select: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .habit-item.checked {
-      background: var(--emerald-soft);
-      border-color: var(--emerald-border);
-    }
-
-    .checkbox-box {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      border: 2px solid var(--border-strong);
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-      color: #ffffff;
-    }
-
-    .checkbox-box.checked {
-      background: var(--emerald);
-      border-color: var(--emerald);
-    }
-
-    .habit-label {
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .habit-sub {
-      font-size: 11px;
-      color: var(--text-subtle);
-      margin-top: 2px;
-    }
-
-    /* Task Row */
-    .task-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .task-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-    }
-
-    .task-row.done {
-      opacity: 0.68;
-      background: var(--surface);
-    }
-
-    .task-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .task-badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-
-    .badge {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      border: 1px solid transparent;
-    }
-
+    .task-list { display: flex; flex-direction: column; gap: 8px; }
+    .task-row { display: flex; align-items: flex-start; gap: 11px; padding: 12px; border-radius: var(--radius-md); background: var(--surface-alt); border: 1px solid var(--border); }
+    .task-row.done { opacity: 0.68; background: var(--surface); }
+    .task-body { flex: 1; min-width: 0; }
+    .task-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; border: 1px solid transparent; }
     .badge-quant { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
-    .badge-di { background: var(--sky-soft); color: var(--sky); border-color: var(--sky-border); }
     .badge-reasoning { background: #f3e8ff; color: #7e22ce; border-color: #e9d5ff; }
     html.dark .badge-reasoning { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.32); }
     .badge-english { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
     .badge-gk { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
     .badge-esi { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
     .badge-finance { background: var(--sky-soft); color: var(--sky); border-color: var(--sky-border); }
-    .badge-mgmt { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
     .badge-mocks { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
     .badge-carried { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .task-hours { font-size: 11px; font-weight: 600; color: var(--text-subtle); }
+    .task-title { font-size: 13px; font-weight: 500; word-break: break-word; }
+    .task-row.done .task-title { text-decoration: line-through; }
 
-    .task-hours {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-subtle);
-    }
+    .week-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .week-pill { padding: 8px 13px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); text-align: left; flex-shrink: 0; }
+    .week-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .week-pill-title { font-size: 12px; font-weight: 700; }
+    .week-pill-sub { font-size: 10px; opacity: 0.82; margin-top: 1px; }
+    .day-assign-select { font-size: 11px; font-weight: 600; padding: 5px 7px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text-muted); flex-shrink: 0; }
 
-    .task-title {
-      font-size: 13px;
-      font-weight: 500;
-      word-break: break-word;
-    }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 10px; }
+    .cal-dow { font-size: 10px; font-weight: 700; text-align: center; color: var(--text-subtle); padding-bottom: 2px; }
+    .cal-cell { aspect-ratio: 1 / 1; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-cell.done-all { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .cal-cell.done-part { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .cal-cell.travel-day { border-style: dashed; border-color: var(--amber); }
+    .cal-cell-dot { font-size: 8px; font-weight: 600; opacity: 0.85; }
 
-    .task-row.done .task-title {
-      text-decoration: line-through;
-    }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: var(--surface); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .bottom-nav-inner { max-width: 780px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); height: 62px; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--text-subtle); font-size: 11px; font-weight: 600; position: relative; }
+    .nav-item.active { color: var(--primary); font-weight: 700; }
+    .nav-badge { position: absolute; top: 7px; right: calc(50% - 18px); background: var(--amber); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px; }
 
-    /* Horizontal Week Strip */
-    .week-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; max-width: 520px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 20px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 14px; }
+    .btn-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .btn-danger { padding: 9px 12px; border-radius: 10px; background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); font-size: 12px; font-weight: 700; }
 
-    .week-pill {
-      padding: 8px 13px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      text-align: left;
-      flex-shrink: 0;
-    }
-
-    .week-pill.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .week-pill-title {
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .week-pill-sub {
-      font-size: 10px;
-      opacity: 0.82;
-      margin-top: 1px;
-    }
-
-    .day-assign-select {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 7px;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    /* Monthly Calendar Heatmap Grid */
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-      margin-top: 10px;
-    }
-
-    .cal-dow {
-      font-size: 10px;
-      font-weight: 700;
-      text-align: center;
-      color: var(--text-subtle);
-      padding-bottom: 2px;
-    }
-
-    .cal-cell {
-      aspect-ratio: 1 / 1;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .cal-cell.empty {
-      background: transparent;
-      border-color: transparent;
-      cursor: default;
-    }
-
-    .cal-cell.done-all {
-      background: var(--emerald);
-      color: #ffffff;
-      border-color: var(--emerald);
-    }
-
-    .cal-cell.done-part {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border-color: var(--emerald-border);
-    }
-
-    .cal-cell.travel-day {
-      border-style: dashed;
-      border-color: var(--amber);
-    }
-
-    .cal-cell-dot {
-      font-size: 8px;
-      font-weight: 600;
-      opacity: 0.85;
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 30;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
-
-    .bottom-nav-inner {
-      max-width: 780px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      height: 62px;
-    }
-
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      color: var(--text-subtle);
-      font-size: 11px;
-      font-weight: 600;
-      position: relative;
-    }
-
-    .nav-item.active {
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .nav-badge {
-      position: absolute;
-      top: 7px;
-      right: calc(50% - 18px);
-      background: var(--amber);
-      color: #ffffff;
-      font-size: 9px;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 999px;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      max-width: 520px;
-      width: 100%;
-      max-height: 86vh;
-      overflow-y: auto;
-      padding: 20px;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .code-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11px;
-      overflow-x: auto;
-      white-space: pre;
-      color: var(--text-muted);
-    }
-
-    .btn-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .btn-danger {
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: var(--rose-soft);
-      color: var(--rose);
-      border: 1px solid var(--rose-border);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 76px;
-      left: 50%;
-      transform: translateX(-50%) translateY(14px);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 600;
-      box-shadow: var(--shadow-lg);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      z-index: 60;
-      max-width: 90vw;
-      text-align: center;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 24px 16px;
-      background: var(--surface-alt);
-      border-radius: var(--radius-md);
-      font-size: 13px;
-      color: var(--text-subtle);
-    }
-
-    .milestone-box {
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      font-size: 12px;
-      color: var(--primary);
-      font-weight: 600;
-      margin-top: 10px;
-    }
-
-    /* ---- Mobile header: two-row layout so nothing gets crushed ---- */
-    @media (max-width: 599px) {
-      .app-header { padding: 8px 12px; }
-      .header-inner {
-        display: grid;
-        grid-template-columns: 36px minmax(0, 1fr) auto auto;
-        grid-template-rows: auto auto;
-        column-gap: 8px;
-        row-gap: 2px;
-        align-items: center;
-      }
-      .brand, .brand > div:last-child, .header-actions { display: contents; }
-
-      .brand-logo { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
-      .brand-title { grid-column: 2; grid-row: 1; font-size: 15px; line-height: 1.2; }
-      .brand-sub {
-        grid-column: 2; grid-row: 2;
-        font-size: 11px; line-height: 1.3;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      }
-      .btn-header { grid-column: 3; grid-row: 1; width: 34px; height: 34px; padding: 0; justify-content: center; }
-      .btn-header span { display: none; }
-      .btn-icon[onclick*="toggleTheme"] { grid-column: 4; grid-row: 1; }
-      .readiness-pill { grid-column: 3 / span 2; grid-row: 2; justify-self: end; padding: 3px 9px; font-size: 11px; white-space: nowrap; }
-    }
-    @media (max-width: 340px) {
-      .header-inner { grid-template-columns: 32px minmax(0, 1fr) auto auto; column-gap: 6px; }
-      .brand-logo { width: 32px; height: 32px; font-size: 12px; }
-      .brand-title { font-size: 13px; letter-spacing: -0.02em; }
-      .btn-header, .btn-icon[onclick*="toggleTheme"] { width: 32px; height: 32px; }
-    }
+    .toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%) translateY(14px); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 12px; font-weight: 600; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease; z-index: 60; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .empty-state { text-align: center; padding: 24px 16px; background: var(--surface-alt); border-radius: var(--radius-md); font-size: 13px; color: var(--text-subtle); }
+    .milestone-box { padding: 10px 12px; border-radius: var(--radius-md); background: var(--primary-soft); border: 1px solid var(--primary-border); font-size: 12px; color: var(--primary); font-weight: 600; margin-top: 10px; }
   </style>
 </head>
 <body>
-
-  <!-- Top Header -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
         <div class="brand-logo">RBI</div>
         <div style="min-width:0;">
           <div class="brand-title">RBI 2027 Command Center</div>
-          <div id="header-sub" class="brand-sub">Grade A: Jan 18 • P1 ~Feb 12 • P2 ~Mar 23</div>
+          <div id="header-sub" class="brand-sub">Grade A: Jan 18 • P1 ~Feb 21 • P2 ~Mar 28</div>
         </div>
       </div>
-
       <div class="header-actions">
         <span id="readiness-pill" class="readiness-pill">0% Ready</span>
-        <button class="btn-header" onclick="openSetupModal()" title="Backup & Install PWA" aria-label="App and Backup">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span>App / Backup</span>
-        </button>
-        <button class="btn-icon" onclick="toggleTheme()" aria-label="Toggle Dark Mode" title="Toggle Theme">
-          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
+        <button class="btn-header" onclick="openSetupModal()"><span>App / Backup</span></button>
+        <button class="btn-icon" onclick="toggleTheme()" aria-label="Toggle Dark Mode">
+          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Dynamic View -->
   <main id="app-main" class="main-container"></main>
-
-  <!-- Toast Banner -->
   <div id="toast" class="toast"></div>
 
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
-      <button class="nav-item active" data-tab="today" onclick="switchTab('today')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-        </svg>
-        <span>Today</span>
-      </button>
-
-      <button class="nav-item" data-tab="weekly" onclick="switchTab('weekly')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
-        </svg>
-        <span>Weekly</span>
-      </button>
-
-      <button class="nav-item" data-tab="monthly" onclick="switchTab('monthly')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
-        </svg>
-        <span>Monthly</span>
-      </button>
-
+      <button class="nav-item active" data-tab="today" onclick="switchTab('today')"><span>Today</span></button>
+      <button class="nav-item" data-tab="weekly" onclick="switchTab('weekly')"><span>Weekly</span></button>
+      <button class="nav-item" data-tab="monthly" onclick="switchTab('monthly')"><span>Monthly</span></button>
       <button class="nav-item" data-tab="revision" onclick="switchTab('revision')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-        </svg>
         <span>Revision</span>
         <span id="rev-nav-badge" class="nav-badge" style="display:none;">0</span>
       </button>
     </div>
   </nav>
 
-  <!-- Backup & PWA Setup Modal -->
   <div id="setup-modal" class="modal-backdrop" onclick="if(event.target===this) closeSetupModal()">
     <div class="modal-panel">
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <h2 style="font-size:16px;font-weight:700;">Offline Backup & GitHub Pages PWA</h2>
-        <button class="btn-icon" onclick="closeSetupModal()" aria-label="Close">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
+        <h2 style="font-size:16px;font-weight:700;">Offline Backup & Reset</h2>
+        <button class="btn-icon" onclick="closeSetupModal()">✕</button>
       </div>
-
-      <!-- Progress Backup Controls -->
-      <div>
-        <div class="section-label" style="margin-bottom:8px;">Progress Data (Stored Offline in Browser)</div>
-        <div class="btn-grid-3">
-          <button class="btn-emerald" onclick="exportProgressJSON()">Export JSON</button>
-          <button class="btn-primary" onclick="document.getElementById('import-input').click()">Import JSON</button>
-          <button class="btn-danger" onclick="toggleResetConfirm(true)">Reset All</button>
+      <div class="btn-grid-3">
+        <button class="btn-emerald" onclick="exportProgressJSON()">Export JSON</button>
+        <button class="btn-primary" onclick="document.getElementById('import-input').click()">Import JSON</button>
+        <button class="btn-danger" onclick="toggleResetConfirm(true)">Reset All</button>
+      </div>
+      <div id="reset-confirm-row" style="display:none;padding:10px;border-radius:10px;background:var(--rose-soft);border:1px solid var(--rose-border);align-items:center;justify-content:space-between;gap:8px;">
+        <span style="font-size:12px;font-weight:600;color:var(--rose);">Rebuild shifted Dec 21 schedule?</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn-danger" onclick="executeReset()">Confirm</button>
+          <button class="btn-outline" onclick="toggleResetConfirm(false)">Cancel</button>
         </div>
-        <div id="reset-confirm-row" style="display:none;margin-top:10px;padding:10px;border-radius:10px;background:var(--rose-soft);border:1px solid var(--rose-border);align-items:center;justify-content:space-between;gap:8px;">
-          <span style="font-size:12px;font-weight:600;color:var(--rose);">Erase all checkmarks & reset?</span>
-          <div style="display:flex;gap:6px;">
-            <button class="btn-danger" onclick="executeReset()">Confirm</button>
-            <button class="btn-outline" onclick="toggleResetConfirm(false)">Cancel</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="native-install-row" style="display:none;">
-        <button class="btn-primary" style="width:100%;padding:11px;" onclick="triggerNativeInstall()">Install App Directly on This Device</button>
-      </div>
-
-      <!-- GitHub Pages PWA Instructions -->
-      <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--text-muted);">
-        <div class="section-label">Host on GitHub Pages & Install on Phone</div>
-        <p><strong>Zero External Dependencies:</strong> No CDNs and no external fonts. The app ships with its own icons, <code>manifest.webmanifest</code> and offline <code>sw.js</code>, so it works fully offline after the first visit.</p>
-        <ol style="padding-left:18px;display:flex;flex-direction:column;gap:5px;">
-          <li>Create a GitHub repository (e.g. <code>rbi-2027-planner</code>) and upload all files from this package (keep the folder structure).</li>
-          <li>Go to <strong>Settings → Pages → Source: Deploy from a branch (main / root)</strong>.</li>
-          <li>Open your <code>username.github.io/rbi-2027-planner/</code> URL on your phone.</li>
-          <li><strong>Android (Chrome):</strong> Tap menu (⋮) → <em>Install app</em> / <em>Add to Home screen</em>.</li>
-          <li><strong>iPhone (Safari):</strong> Tap Share (↑) → <em>Add to Home Screen</em>.</li>
-        </ol>
       </div>
     </div>
   </div>
-
   <input type="file" id="import-input" accept=".json" style="display:none;" onchange="handleImportFile(event)" />
 
   <script>
-    /*************************************************************************
-     * 1. PWA: SERVICE WORKER REGISTRATION (manifest + icons are real files)
-     *************************************************************************/
-    (function registerServiceWorker() {
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
-        });
-      }
-    })();
-
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      const row = document.getElementById('native-install-row');
-      if (row) row.style.display = 'block';
-    });
-
-    function triggerNativeInstall() {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(() => {
-        deferredPrompt = null;
-        closeSetupModal();
-      });
-    }
-
-    /*************************************************************************
-     * 2. EXACT 16-WEEK CURRICULUM & SCHEDULE CONFIGURATION
-     *************************************************************************/
-    const START_DATE = '2026-12-07';
-    const END_DATE = '2027-03-31';
+    const START_DATE = '2026-12-21';
+    const END_DATE = '2027-05-31';
+    const STORAGE_KEY = 'rbi_2027_offline_pwa_v9_shifted_dec21';
 
     const KERALA_BANK_HOLIDAYS = {
-      '2026-12-25': 'holiday', // Christmas
-      '2027-01-02': 'holiday', // Mannam Jayanthi
-      '2027-01-26': 'holiday', // Republic Day
-      '2027-03-06': 'holiday', // Maha Sivarathri
-      '2027-03-10': 'holiday', // Id-ul-Fitr (Ramzan)
-      '2027-03-25': 'holiday', // Maundy Thursday
-      '2027-03-26': 'holiday'  // Good Friday
+      '2026-12-25': 'holiday',
+      '2027-01-02': 'holiday',
+      '2027-01-26': 'holiday',
+      '2027-03-06': 'holiday',
+      '2027-03-10': 'holiday',
+      '2027-03-25': 'holiday',
+      '2027-03-26': 'holiday'
     };
 
-    const WEEKS_META = [
-      { week: 1, phase: 'Phase 1', start: '2026-12-07', end: '2026-12-13', label: 'Week 1 (Dec 7–13)' },
-      { week: 2, phase: 'Phase 1', start: '2026-12-14', end: '2026-12-20', label: 'Week 2 (Dec 14–20)' },
-      { week: 3, phase: 'Phase 1', start: '2026-12-21', end: '2026-12-27', label: 'Week 3 (Dec 21–27)' },
-      { week: 4, phase: 'Phase 1', start: '2026-12-28', end: '2027-01-03', label: 'Week 4 (Dec 28–Jan 3)' },
-      { week: 5, phase: 'Phase 1', start: '2027-01-04', end: '2027-01-10', label: 'Week 5 (Jan 4–10)' },
-      { week: 6, phase: 'Phase 1', start: '2027-01-11', end: '2027-01-17', label: 'Week 6 (Jan 11–17)' },
-      { week: 7, phase: 'Phase 1', start: '2027-01-18', end: '2027-01-24', label: 'Week 7 (Jan 18–24 • Grade A Jan 18)' },
-      { week: 8, phase: 'Phase 1', start: '2027-01-25', end: '2027-01-31', label: 'Week 8 (Jan 25–31 • Phase 1 Done)' },
-      { week: 9, phase: 'Phase 2', start: '2027-02-01', end: '2027-02-07', label: 'Week 9 (Feb 1–7)' },
-      { week: 10, phase: 'Phase 2', start: '2027-02-08', end: '2027-02-14', label: 'Week 10 (Feb 8–14)' },
-      { week: 11, phase: 'Phase 2', start: '2027-02-15', end: '2027-02-21', label: 'Week 11 (Feb 15–21)' },
-      { week: 12, phase: 'Phase 2', start: '2027-02-22', end: '2027-02-28', label: 'Week 12 (Feb 22–28)' },
-      { week: 13, phase: 'Phase 2', start: '2027-03-01', end: '2027-03-07', label: 'Week 13 (Mar 1–7)' },
-      { week: 14, phase: 'Phase 2', start: '2027-03-08', end: '2027-03-14', label: 'Week 14 (Mar 8–14)' },
-      { week: 15, phase: 'Phase 2', start: '2027-03-15', end: '2027-03-21', label: 'Week 15 (Mar 15–21)' },
-      { week: 16, phase: 'Phase 2', start: '2027-03-22', end: '2027-03-31', label: 'Week 16 (Mar 22–31 • Phase 2 Done)' }
+    const WEEKS_META = Array.from({ length: 16 }, (_, i) => {
+      const w = i + 1;
+      const start = addDays(START_DATE, i * 7);
+      const end = i === 15 ? END_DATE : addDays(start, 6);
+      return { week: w, phase: w <= 8 ? 'Phase 1' : 'Phase 2', start, end, label: `Week ${w} (${start.slice(5)}–${end.slice(5)})` };
+    });
+
+    const GK_CATS = [
+      '1/7: National, State & International',
+      '2/7: Banking, Finance & Economics',
+      '3/7: Govt Schemes, MoUs & Policies',
+      '4/7: Defence, Sports & Science/Tech',
+      '5/7: Appointments, Resignations, Awards & Prizes',
+      '6/7: Meetings, Conferences, Ranks & Reports',
+      '7/7: Miscellaneous & Static GK'
     ];
 
-    const CURRICULUM = [
-      // WEEK 1
+    const GK_BLOCKS = [
+      ['Aug 2026 GK', [1, 1, 1, 1, 2, 2, 2]],
+      ['Sep 2026 GK', [2, 3, 3, 3, 3, 4, 4]],
+      ['Oct 2026 GK', [4, 4, 5, 5, 5, 5, 6]],
+      ['Nov 2026 GK', [6, 6, 6, 7, 7, 7, 7]],
+      ['Jan–Jul 2026 Catch-up GK', [7, 7, 7, 8, 8, 8, 8]]
+    ];
+
+    const BASE_CURRICULUM = [
       { w: 1, s: 'Quant & DI', t: 'Introduction to Number System', h: 1.9 },
       { w: 1, s: 'Quant & DI', t: 'More about Numbers', h: 1.9 },
       { w: 1, s: 'Quant & DI', t: 'Questions based on Number System Part 1', h: 1.8 },
@@ -1050,326 +318,14 @@
       { w: 1, s: 'English (Grammar Granth)', t: 'Basic Conceptrs for Starters', h: 1.3 },
       { w: 1, s: 'English (Grammar Granth)', t: 'Active and Passive Voice I', h: 1.3 },
       { w: 1, s: 'English (Perfection 11)', t: 'Introductory Session', h: 1.7 },
-      { w: 1, s: 'GK', t: 'Aug 2026 GK — 1/7: National, State & International', h: 1.0 },
-      { w: 1, s: 'GK', t: 'Aug 2026 GK — 2/7: Banking, Finance & Economics', h: 1.0 },
-      { w: 1, s: 'GK', t: 'Aug 2026 GK — 3/7: Govt Schemes, MoUs & Policies', h: 1.0 },
-      { w: 1, s: 'GK', t: 'Aug 2026 GK — 4/7: Defence, Sports & Science/Tech', h: 1.0 },
-      // WEEK 2
-      { w: 2, s: 'Quant & DI', t: 'Surds & Indices Part 2', h: 1.7 },
-      { w: 2, s: 'Quant & DI', t: 'Percentage Simplification Techniques', h: 2.3 },
-      { w: 2, s: 'Quant & DI', t: 'Simplification Mixed Shortcut', h: 2.0 },
-      { w: 2, s: 'Quant & DI', t: 'Approximation Shortcut Technique', h: 1.7 },
-      { w: 2, s: 'Quant & DI', t: 'Quadratic equations Concepts & Problem', h: 1.9 },
-      { w: 2, s: 'Quant & DI', t: 'Quadartic Equations Advanced Concepts', h: 2.1 },
-      { w: 2, s: 'Quant & DI', t: 'Quadratic Algebra for mains Part 1', h: 2.1 },
-      { w: 2, s: 'Quant & DI', t: 'Quadratic Algebra for mains Part 2', h: 1.9 },
-      { w: 2, s: 'Quant & DI', t: 'Number Series Basic Concepts & Problem 1', h: 2.0 },
-      { w: 2, s: 'Quant & DI', t: 'Number Series Basic Concepts & Problem 2', h: 2.0 },
-      { w: 2, s: 'Quant & DI', t: 'Wrong Number Series', h: 1.8 },
-      { w: 2, s: 'Quant & DI', t: 'Number Series Mains', h: 2.1 },
-      { w: 2, s: 'Quant & DI', t: 'Percentage & Fraction', h: 1.9 },
-      { w: 2, s: 'Quant & DI', t: 'Percentage Change & Comparison', h: 2.4 },
-      { w: 2, s: 'Reasoning', t: 'Blood Relation : Advance', h: 1.1 },
-      { w: 2, s: 'Reasoning', t: 'Coded Blood Relation', h: 1.1 },
-      { w: 2, s: 'Reasoning', t: 'Order & Ranking', h: 1.0 },
-      { w: 2, s: 'Reasoning', t: 'Distance & Direction : Basics', h: 1.0 },
-      { w: 2, s: 'Reasoning', t: 'Distance & Direction : Two Persons, Shadow Based & Angle', h: 1.3 },
-      { w: 2, s: 'Reasoning', t: 'Coded Direction Sense', h: 1.5 },
-      { w: 2, s: 'Reasoning', t: 'Alphanumeric Series', h: 1.1 },
-      { w: 2, s: 'Reasoning', t: 'Alphanumeric Series Mains Level', h: 1.1 },
-      { w: 2, s: 'English (Grammar Granth)', t: 'Active and Passive Voice II', h: 0.9 },
-      { w: 2, s: 'English (Grammar Granth)', t: 'Active and passive Voice III', h: 1.1 },
-      { w: 2, s: 'English (Grammar Granth)', t: 'Narration I', h: 1.1 },
-      { w: 2, s: 'English (Grammar Granth)', t: 'Narration II', h: 1.1 },
-      { w: 2, s: 'English (Grammar Granth)', t: 'Narration PYQ', h: 1.2 },
-      { w: 2, s: 'English (Perfection 11)', t: 'ParaJumbles', h: 1.6 },
-      { w: 2, s: 'English (Perfection 11)', t: 'How to do Skimming', h: 1.2 },
-      { w: 2, s: 'GK', t: 'Aug 2026 GK — 5/7: Appointments, Resignations, Awards & Prizes', h: 1.0 },
-      { w: 2, s: 'GK', t: 'Aug 2026 GK — 6/7: Meetings, Conferences, Ranks & Reports', h: 1.0 },
-      { w: 2, s: 'GK', t: 'Aug 2026 GK — 7/7: Miscellaneous & Static GK', h: 1.0 },
-      { w: 2, s: 'GK', t: 'Sep 2026 GK — 1/7: National, State & International', h: 1.0 },
-      // WEEK 3
-      { w: 3, s: 'Quant & DI', t: 'Percentage Succesive Change', h: 2.0 },
-      { w: 3, s: 'Quant & DI', t: 'Percentage Miscellaneous Problems 1', h: 1.9 },
-      { w: 3, s: 'Quant & DI', t: 'Percentage Miscellaneous Problems 2', h: 2.0 },
-      { w: 3, s: 'Quant & DI', t: 'Percentage Advanced Problems', h: 2.0 },
-      { w: 3, s: 'Quant & DI', t: 'Percentage Doubt Clearing', h: 1.9 },
-      { w: 3, s: 'Quant & DI', t: 'Ratio & Proportion Basic Concepts', h: 2.0 },
-      { w: 3, s: 'Quant & DI', t: 'Ratio Balancing Based Problems', h: 1.0 },
-      { w: 3, s: 'Quant & DI', t: 'Ratio Golden Rules & Cross product method', h: 2.0 },
-      { w: 3, s: 'Quant & DI', t: 'Ratio & Proportion Miscellaneous Problems', h: 2.0 },
-      { w: 3, s: 'Quant & DI', t: 'Ratio and proportion Advanced Problems', h: 2.0 },
-      { w: 3, s: 'Quant & DI', t: 'Ration & Proportion Doubt Clearing', h: 1.9 },
-      { w: 3, s: 'Quant & DI', t: 'Averages Basic Concept & Deviation Method', h: 1.9 },
-      { w: 3, s: 'Quant & DI', t: 'Average Alligation Rule & A P Method', h: 1.9 },
-      { w: 3, s: 'Quant & DI', t: 'Average Miscellaneous Problems', h: 1.9 },
-      { w: 3, s: 'Quant & DI', t: 'Average Advanced Problems', h: 1.9 },
-      { w: 3, s: 'Reasoning', t: 'Alphabetical Operation', h: 1.1 },
-      { w: 3, s: 'Reasoning', t: 'Miscellaneous Practice Session', h: 1.3 },
-      { w: 3, s: 'Reasoning', t: 'Coding Decoding : Introduction', h: 1.3 },
-      { w: 3, s: 'Reasoning', t: 'Mains Level Coding Decoding -1', h: 1.2 },
-      { w: 3, s: 'Reasoning', t: 'Mains Level Coding Decoding -2', h: 1.2 },
-      { w: 3, s: 'Reasoning', t: 'Input Output - Introduction', h: 1.1 },
-      { w: 3, s: 'Reasoning', t: 'New Pattern Input Output 1', h: 1.2 },
-      { w: 3, s: 'English (Grammar Granth)', t: 'Conditional Sentances', h: 1.4 },
-      { w: 3, s: 'English (Grammar Granth)', t: 'Subject Verb Agreement I', h: 1.3 },
-      { w: 3, s: 'English (Grammar Granth)', t: 'Subject Verb Agreement II', h: 0.7 },
-      { w: 3, s: 'English (Grammar Granth)', t: 'Subject Verb Agreement III', h: 0.2 },
-      { w: 3, s: 'English (Grammar Granth)', t: 'Parallelism', h: 1.1 },
-      { w: 3, s: 'English (Grammar Granth)', t: 'Question Tags', h: 1.5 },
-      { w: 3, s: 'English (Perfection 11)', t: 'Starters and Connectors', h: 1.3 },
-      { w: 3, s: 'English (Perfection 11)', t: 'Reading Comprehension I', h: 1.3 },
-      { w: 3, s: 'GK', t: 'Sep 2026 GK — 2/7: Banking, Finance & Economics', h: 1.0 },
-      { w: 3, s: 'GK', t: 'Sep 2026 GK — 3/7: Govt Schemes, MoUs & Policies', h: 1.0 },
-      { w: 3, s: 'GK', t: 'Sep 2026 GK — 4/7: Defence, Sports & Science/Tech', h: 1.0 },
-      { w: 3, s: 'GK', t: 'Sep 2026 GK — 5/7: Appointments, Resignations, Awards & Prizes', h: 1.0 },
-      // WEEK 4
-      { w: 4, s: 'Quant & DI', t: 'Mixtures Basic Concepts & Problems', h: 2.0 },
-      { w: 4, s: 'Quant & DI', t: 'Alligations Basic Concepts & Problem', h: 2.1 },
-      { w: 4, s: 'Quant & DI', t: 'Mixture & Alligations Miscellaneous Problems', h: 2.0 },
-      { w: 4, s: 'Quant & DI', t: 'Mixture & Alligations Advanced Problems', h: 2.1 },
-      { w: 4, s: 'Quant & DI', t: 'Partnership basic concepts & Problems', h: 2.1 },
-      { w: 4, s: 'Quant & DI', t: 'Partnership Miscellaneous Concepts', h: 2.0 },
-      { w: 4, s: 'Quant & DI', t: 'Partnership Advanced Concepts', h: 1.9 },
-      { w: 4, s: 'Quant & DI', t: 'Ages Basic Concepts', h: 2.1 },
-      { w: 4, s: 'Quant & DI', t: 'Ages Miscellaneous Concepts', h: 1.9 },
-      { w: 4, s: 'Quant & DI', t: 'Ages Advanced Concepts', h: 2.0 },
-      { w: 4, s: 'Quant & DI', t: 'Profit & Loss Basic Concepts', h: 1.9 },
-      { w: 4, s: 'Quant & DI', t: 'Profit & Loss Miscellaneous Concepts', h: 1.3 },
-      { w: 4, s: 'Quant & DI', t: 'Profit, Loss, Disount Miscellaneous', h: 2.3 },
-      { w: 4, s: 'Quant & DI', t: 'Profit, Loss, Disount Advanced', h: 1.7 },
-      { w: 4, s: 'Quant & DI', t: 'Profit, Loss, Discount Mains', h: 1.8 },
-      { w: 4, s: 'Reasoning', t: 'New Pattern Input Output 2', h: 1.2 },
-      { w: 4, s: 'Reasoning', t: 'Data Sufficiency', h: 1.1 },
-      { w: 4, s: 'Reasoning', t: 'Data Sufficiency and Redundancy', h: 1.4 },
-      { w: 4, s: 'Reasoning', t: 'Floor and Box Based Puzzle', h: 1.4 },
-      { w: 4, s: 'Reasoning', t: 'Floor and Box Based Puzzle Mains', h: 1.7 },
-      { w: 4, s: 'Reasoning', t: 'Designation Puzzle', h: 1.2 },
-      { w: 4, s: 'Reasoning', t: 'Designation Puzzle Mains', h: 1.6 },
-      { w: 4, s: 'English (Grammar Granth)', t: 'Noun', h: 1.2 },
-      { w: 4, s: 'English (Grammar Granth)', t: 'Noun class I', h: 1.2 },
-      { w: 4, s: 'English (Grammar Granth)', t: 'Noun Class II', h: 1.0 },
-      { w: 4, s: 'English (Grammar Granth)', t: 'Noun PYQ', h: 1.2 },
-      { w: 4, s: 'English (Grammar Granth)', t: 'Pronoun I', h: 1.0 },
-      { w: 4, s: 'English (Perfection 11)', t: 'Reading Comprehension II', h: 1.1 },
-      { w: 4, s: 'English (Perfection 11)', t: 'Cloze Test I', h: 1.1 },
-      { w: 4, s: 'GK', t: 'Sep 2026 GK — 6/7: Meetings, Conferences, Ranks & Reports', h: 1.0 },
-      { w: 4, s: 'GK', t: 'Sep 2026 GK — 7/7: Miscellaneous & Static GK', h: 1.0 },
-      { w: 4, s: 'GK', t: 'Oct 2026 GK — 1/7: National, State & International', h: 1.0 },
-      { w: 4, s: 'GK', t: 'Oct 2026 GK — 2/7: Banking, Finance & Economics', h: 1.0 },
-      // WEEK 5
-      { w: 5, s: 'Quant & DI', t: 'Simple Interest Basic Concepts', h: 1.8 },
-      { w: 5, s: 'Quant & DI', t: 'Simple Interest Advanced Concepts', h: 1.9 },
-      { w: 5, s: 'Quant & DI', t: 'Compound Interest Basic Concepts', h: 2.0 },
-      { w: 5, s: 'Quant & DI', t: 'Compound Interest Advanced Concepts', h: 1.9 },
-      { w: 5, s: 'Quant & DI', t: 'Simple & Compound Interest Mixed', h: 1.9 },
-      { w: 5, s: 'Quant & DI', t: 'Simple & Compound Interest Advanced', h: 1.8 },
-      { w: 5, s: 'Quant & DI', t: 'Time & Work Basic Concepts', h: 1.9 },
-      { w: 5, s: 'Quant & DI', t: 'Time & Work Miscellaneous Concepts', h: 1.7 },
-      { w: 5, s: 'Quant & DI', t: 'Time & Work Advanced Problems 1', h: 1.5 },
-      { w: 5, s: 'Quant & DI', t: 'Time & Work Advanced Problems 2', h: 1.9 },
-      { w: 5, s: 'Quant & DI', t: 'Time & Work Mains Problems', h: 1.9 },
-      { w: 5, s: 'Quant & DI', t: 'Pipes & Cistern Basic Concepts', h: 1.9 },
-      { w: 5, s: 'Quant & DI', t: 'Pipes & Cistern Miscellaneous Concepts', h: 2.0 },
-      { w: 5, s: 'Quant & DI', t: 'Pipes & Cistern Advanced Concepts', h: 1.6 },
-      { w: 5, s: 'Quant & DI', t: 'Time Speed Distance Basic Concept 1', h: 1.8 },
-      { w: 5, s: 'Quant & DI', t: 'Time Speed Distance Basic Concept 2', h: 2.0 },
-      { w: 5, s: 'Reasoning', t: 'Flat and Stack Puzzle', h: 1.0 },
-      { w: 5, s: 'Reasoning', t: 'Flat and Stack Puzzle Mains', h: 1.3 },
-      { w: 5, s: 'Reasoning', t: 'Day Based Puzzle', h: 1.1 },
-      { w: 5, s: 'Reasoning', t: 'Date and Month Puzzle', h: 1.0 },
-      { w: 5, s: 'Reasoning', t: 'Date and Month Puzzle Mains', h: 1.2 },
-      { w: 5, s: 'Reasoning', t: 'Year Based Puzzle', h: 1.1 },
-      { w: 5, s: 'Reasoning', t: 'Year Based Puzzle Mains', h: 1.1 },
-      { w: 5, s: 'Reasoning', t: 'Category & Tabular Puzzle', h: 1.2 },
-      { w: 5, s: 'English (Grammar Granth)', t: 'Pronoun II', h: 1.1 },
-      { w: 5, s: 'English (Grammar Granth)', t: 'Pronoun III', h: 0.8 },
-      { w: 5, s: 'English (Grammar Granth)', t: 'Pronoun IV', h: 1.2 },
-      { w: 5, s: 'English (Grammar Granth)', t: 'Verb I', h: 1.0 },
-      { w: 5, s: 'English (Grammar Granth)', t: 'Verb II', h: 1.1 },
-      { w: 5, s: 'English (Grammar Granth)', t: 'Verb III', h: 0.8 },
-      { w: 5, s: 'English (Perfection 11)', t: 'Cloze Test II', h: 1.4 },
-      { w: 5, s: 'GK', t: 'Oct 2026 GK — 3/7: Govt Schemes, MoUs & Policies', h: 1.0 },
-      { w: 5, s: 'GK', t: 'Oct 2026 GK — 4/7: Defence, Sports & Science/Tech', h: 1.0 },
-      { w: 5, s: 'GK', t: 'Oct 2026 GK — 5/7: Appointments, Resignations, Awards & Prizes', h: 1.0 },
-      { w: 5, s: 'GK', t: 'Oct 2026 GK — 6/7: Meetings, Conferences, Ranks & Reports', h: 1.0 },
-      // WEEK 6
-      { w: 6, s: 'Quant & DI', t: 'Time Speed Distance Miscallaneous', h: 2.1 },
-      { w: 6, s: 'Quant & DI', t: 'Time Speed Distance Advanced', h: 1.1 },
-      { w: 6, s: 'Quant & DI', t: 'Time Speed Distannce Mains', h: 2.0 },
-      { w: 6, s: 'Quant & DI', t: 'Trains Basic Concept', h: 2.2 },
-      { w: 6, s: 'Quant & DI', t: 'Trains Miscallaneous Concept', h: 1.9 },
-      { w: 6, s: 'Quant & DI', t: 'Trains Advanced Concepts', h: 1.8 },
-      { w: 6, s: 'Quant & DI', t: 'Boats & Streams Basic Concepts', h: 2.0 },
-      { w: 6, s: 'Quant & DI', t: 'Boats & Streams Miscellaneous Concepts', h: 2.1 },
-      { w: 6, s: 'Quant & DI', t: 'Boats & Streams Advanced Concepts', h: 2.1 },
-      { w: 6, s: 'Quant & DI', t: 'Permutation Basic Concepts 1', h: 2.1 },
-      { w: 6, s: 'Quant & DI', t: 'Permutation Basic Concepts 2', h: 1.5 },
-      { w: 6, s: 'Quant & DI', t: 'Combination Basic Concepts', h: 2.3 },
-      { w: 6, s: 'Quant & DI', t: 'Permutation Combination Mixed Problems', h: 2.3 },
-      { w: 6, s: 'Quant & DI', t: 'Permutation Combination Mains', h: 2.0 },
-      { w: 6, s: 'Quant & DI', t: 'Probability Coin Dice Concepts', h: 2.1 },
-      { w: 6, s: 'Reasoning', t: 'Category & Tabular Puzzle Mains', h: 1.4 },
-      { w: 6, s: 'Reasoning', t: 'Blood Relation Based Puzzles', h: 1.2 },
-      { w: 6, s: 'Reasoning', t: 'Puzzles Based on Comparison', h: 1.0 },
-      { w: 6, s: 'Reasoning', t: 'Slot Based Puzzles', h: 0.9 },
-      { w: 6, s: 'Reasoning', t: 'Miscellaneous Puzzles', h: 1.2 },
-      { w: 6, s: 'Reasoning', t: 'Linear Seating Arrangement', h: 1.3 },
-      { w: 6, s: 'Reasoning', t: 'Parallel Seating Arrangement', h: 0.9 },
-      { w: 6, s: 'Reasoning', t: 'Linear & Parallel Seating Arrangement Mains', h: 1.8 },
-      { w: 6, s: 'English (Grammar Granth)', t: 'Verb IV', h: 1.0 },
-      { w: 6, s: 'English (Grammar Granth)', t: 'Tenses I', h: 1.3 },
-      { w: 6, s: 'English (Grammar Granth)', t: 'Tenses II', h: 1.3 },
-      { w: 6, s: 'English (Grammar Granth)', t: 'Tenses III', h: 1.5 },
-      { w: 6, s: 'English (Grammar Granth)', t: 'Adjectives I', h: 1.0 },
-      { w: 6, s: 'English (Perfection 11)', t: 'Sentance Rearrangement I', h: 1.5 },
-      { w: 6, s: 'English (Perfection 11)', t: 'Sentance Rearrangement II', h: 1.1 },
-      { w: 6, s: 'GK', t: 'Oct 2026 GK — 7/7: Miscellaneous & Static GK', h: 1.0 },
-      { w: 6, s: 'GK', t: 'Nov 2026 GK — 1/7: National, State & International', h: 1.0 },
-      { w: 6, s: 'GK', t: 'Nov 2026 GK — 2/7: Banking, Finance & Economics', h: 1.0 },
-      { w: 6, s: 'GK', t: 'Nov 2026 GK — 3/7: Govt Schemes, MoUs & Policies', h: 1.0 },
-      // WEEK 7
-      { w: 7, s: 'Quant & DI', t: 'Probabilty Cards Balls Concepts', h: 2.0 },
-      { w: 7, s: 'Quant & DI', t: 'Probabilty Miscallaneous Problems', h: 2.0 },
-      { w: 7, s: 'Quant & DI', t: 'Probabilty Advanced Problems', h: 2.0 },
-      { w: 7, s: 'Quant & DI', t: 'Mensuration 2D', h: 2.8 },
-      { w: 7, s: 'Quant & DI', t: 'Mensuration 3D', h: 2.1 },
-      { w: 7, s: 'Quant & DI', t: 'Introduction to Data Interpretation', h: 2.6 },
-      { w: 7, s: 'Quant & DI', t: 'Data Interpretation Tools Tricks', h: 2.4 },
-      { w: 7, s: 'Quant & DI', t: 'Tabular DI Part I', h: 2.0 },
-      { w: 7, s: 'Quant & DI', t: 'Tabular DI Part II', h: 1.8 },
-      { w: 7, s: 'Quant & DI', t: 'Bar Graph Shortcut Technique', h: 2.2 },
-      { w: 7, s: 'Quant & DI', t: 'Line Graph Shortcut Technique', h: 1.7 },
-      { w: 7, s: 'Quant & DI', t: 'PIE Chart Shortcut Technique', h: 1.9 },
-      { w: 7, s: 'Quant & DI', t: 'Missing Tabular DI', h: 1.6 },
-      { w: 7, s: 'Quant & DI', t: 'Radar Scatter Bubble Graph', h: 1.6 },
-      { w: 7, s: 'Reasoning', t: 'Vacant Based Puzzle & Arrangement', h: 1.1 },
-      { w: 7, s: 'Reasoning', t: 'Rearrangement Based Quesions', h: 1.4 },
-      { w: 7, s: 'Reasoning', t: 'Concentric Figure Based Arrangement', h: 1.1 },
-      { w: 7, s: 'Reasoning', t: 'Circular Seating Arrangement', h: 1.3 },
-      { w: 7, s: 'Reasoning', t: 'Circular Seating Arrangement Mains', h: 1.3 },
-      { w: 7, s: 'Reasoning', t: 'Unknown/Certain Number Based Seating Arrangement', h: 0.9 },
-      { w: 7, s: 'Reasoning', t: 'Square and Rectangle Seating Arrangement', h: 1.6 },
-      { w: 7, s: 'English (Grammar Granth)', t: 'Adjectives II', h: 0.8 },
-      { w: 7, s: 'English (Grammar Granth)', t: 'Adjectives III', h: 1.3 },
-      { w: 7, s: 'English (Grammar Granth)', t: 'Adverbs I', h: 1.0 },
-      { w: 7, s: 'English (Grammar Granth)', t: 'Adverbs II', h: 1.0 },
-      { w: 7, s: 'English (Grammar Granth)', t: 'Prepositions I', h: 1.1 },
-      { w: 7, s: 'English (Grammar Granth)', t: 'Prepositions II', h: 1.0 },
-      { w: 7, s: 'English (Perfection 11)', t: 'Odd one Out', h: 1.3 },
-      { w: 7, s: 'English (Perfection 11)', t: 'Parafillers', h: 1.3 },
-      { w: 7, s: 'GK', t: 'Nov 2026 GK — 4/7: Defence, Sports & Science/Tech', h: 1.0 },
-      { w: 7, s: 'GK', t: 'Nov 2026 GK — 5/7: Appointments, Resignations, Awards & Prizes', h: 1.0 },
-      { w: 7, s: 'GK', t: 'Nov 2026 GK — 6/7: Meetings, Conferences, Ranks & Reports', h: 1.0 },
-      { w: 7, s: 'GK', t: 'Nov 2026 GK — 7/7: Miscellaneous & Static GK', h: 1.0 },
-      { w: 7, s: 'GK', t: 'Jan–Jul 2026 Catch-up GK — 1/7: National, State & International', h: 1.0 },
-      { w: 7, s: 'GK', t: 'Jan–Jul 2026 Catch-up GK — 2/7: Banking, Finance & Economics', h: 1.0 },
-      { w: 7, s: 'GK', t: 'Jan–Jul 2026 Catch-up GK — 3/7: Govt Schemes, MoUs & Policies', h: 1.0 },
-      // WEEK 8
-      { w: 8, s: 'Quant & DI', t: 'Advanced Graphs', h: 1.5 },
-      { w: 8, s: 'Quant & DI', t: 'Caselet Basic Problems', h: 1.5 },
-      { w: 8, s: 'Quant & DI', t: 'Must Solve Caselet', h: 1.4 },
-      { w: 8, s: 'Quant & DI', t: 'Venn Diagram Caselet', h: 1.6 },
-      { w: 8, s: 'Quant & DI', t: 'Venn Diagram Advanced Problem', h: 1.8 },
-      { w: 8, s: 'Quant & DI', t: 'Arithmetic Based Caselete Part I', h: 1.7 },
-      { w: 8, s: 'Quant & DI', t: 'Arithmetic Based Caselete Part II', h: 1.1 },
-      { w: 8, s: 'Quant & DI', t: 'Funnel Chart', h: 1.7 },
-      { w: 8, s: 'Quant & DI', t: 'Candle Stick Graph', h: 1.4 },
-      { w: 8, s: 'Quant & DI', t: 'Triangle Chart', h: 1.3 },
-      { w: 8, s: 'Quant & DI', t: 'Sunburst Chart', h: 1.3 },
-      { w: 8, s: 'Quant & DI', t: 'Waffle Waterfall Chart', h: 1.4 },
-      { w: 8, s: 'Quant & DI', t: 'Network Flow Charts', h: 1.2 },
-      { w: 8, s: 'Quant & DI', t: 'Logical Chart', h: 1.6 },
-      { w: 8, s: 'Quant & DI', t: 'Most Expected DI Set II (Set 1)', h: 1.6 },
-      { w: 8, s: 'Quant & DI', t: 'Most Expected DI Set II (Set 2)', h: 1.7 },
-      { w: 8, s: 'Quant & DI', t: 'Most Expected DI Set III', h: 1.7 },
-      { w: 8, s: 'Quant & DI', t: 'IBPS SBI PO LEVEL', h: 2.0 },
-      { w: 8, s: 'Reasoning', t: 'Square & Rectangle Seating Arrangement Mains', h: 1.4 },
-      { w: 8, s: 'Reasoning', t: 'Triangular & Other Polygonal Seating Arrangement', h: 1.4 },
-      { w: 8, s: 'Reasoning', t: 'Critical Reasoning 1', h: 1.2 },
-      { w: 8, s: 'Reasoning', t: 'Critical Reasoning 2', h: 1.2 },
-      { w: 8, s: 'Reasoning', t: 'Critical Reasoning 3', h: 1.1 },
-      { w: 8, s: 'Reasoning', t: 'Critical Reasoning 4', h: 1.6 },
-      { w: 8, s: 'English (Grammar Granth)', t: 'Prepositions III', h: 1.1 },
-      { w: 8, s: 'English (Grammar Granth)', t: 'Prepositions IV', h: 1.1 },
-      { w: 8, s: 'English (Grammar Granth)', t: 'Conjunction I', h: 1.0 },
-      { w: 8, s: 'English (Grammar Granth)', t: 'Conjjunction II', h: 1.1 },
-      { w: 8, s: 'English (Grammar Granth)', t: 'Article I', h: 0.6 },
-      { w: 8, s: 'English (Grammar Granth)', t: 'Article II', h: 1.1 },
-      { w: 8, s: 'English (Perfection 11)', t: 'Column Based', h: 1.3 },
-      { w: 8, s: 'GK', t: 'Jan–Jul 2026 Catch-up GK — 4/7: Defence, Sports & Science/Tech', h: 1.0 },
-      { w: 8, s: 'GK', t: 'Jan–Jul 2026 Catch-up GK — 5/7: Appointments, Resignations, Awards & Prizes', h: 1.0 },
-      { w: 8, s: 'GK', t: 'Jan–Jul 2026 Catch-up GK — 6/7: Meetings, Conferences, Ranks & Reports', h: 1.0 },
-      { w: 8, s: 'GK', t: 'Jan–Jul 2026 Catch-up GK — 7/7: Miscellaneous & Static GK', h: 1.0 },
-      // WEEK 9
+      ...GK_BLOCKS.flatMap(([m, wks]) => wks.map((wk, idx) => ({ w: wk, s: 'GK', t: `${m} — ${GK_CATS[idx]}`, h: 1.0 }))),
       { w: 9, s: 'Paper-I (ESI)', t: 'Growth and Development; Measurement of growth: National Income and per capita income', h: 3.0 },
       { w: 9, s: 'Paper-I (ESI)', t: 'Poverty Alleviation and Employment Generation in India', h: 2.5 },
       { w: 9, s: 'Paper-III (Finance)', t: 'Financial System — Structure and Functions of Financial Institutions', h: 2.5 },
       { w: 9, s: 'Paper-III (Finance)', t: 'Functions of Reserve Bank of India', h: 2.5 },
       { w: 9, s: 'Paper-III (Finance)', t: 'Banking System in India – Structure & Developments; SIDBI, EXIM Bank, NABARD, NHB, NaBFID', h: 3.0 },
-      { w: 9, s: 'Paper-III (Management)', t: 'Fundamentals of Management — Introduction; Evolution of management thought (Scientific, Administrative, Human Relations, Systems)', h: 3.0 },
-      { w: 9, s: 'Paper-III (Management)', t: 'Management functions and Managerial roles; Nudge theory', h: 2.0 },
+      { w: 9, s: 'Paper-III (Management)', t: 'Fundamentals of Management — Introduction; Evolution of management thought', h: 3.0 },
       { w: 9, s: 'Mocks & Reports', t: '3 Full-Length Prelims Mocks + Error Log', h: 4.5 },
-      { w: 9, s: 'Mocks & Reports', t: 'Economic Survey 2026-27 (Part 1) + 2 Phase-2 Descriptive Tests', h: 3.5 },
-      // WEEK 10
-      { w: 10, s: 'Paper-I (ESI)', t: 'Sustainable Development and Environmental issues', h: 2.5 },
-      { w: 10, s: 'Paper-I (ESI)', t: 'Indian Economy – Economic History of India; Changes in Industrial and Labour Policy since reforms of 1991', h: 3.5 },
-      { w: 10, s: 'Paper-III (Finance)', t: 'Recent Developments in Global Financial System and its impact on Indian Financial System', h: 2.5 },
-      { w: 10, s: 'Paper-III (Finance)', t: 'Role of Information Technology in Banking and Finance; Non-Banking System; Developments in Digital Payments', h: 3.0 },
-      { w: 10, s: 'Paper-III (Management)', t: 'Organizational Behaviour — Meaning & concept of OB; Personality: meaning, factors affecting personality, Big five model', h: 2.5 },
-      { w: 10, s: 'Paper-III (Management)', t: 'Concept of reinforcement; Perception: concept, perceptual errors', h: 2.0 },
-      { w: 10, s: 'Mocks & Reports', t: '3 Full-Length Prelims Mocks + Sectional Speed Drills', h: 4.5 },
-      { w: 10, s: 'Mocks & Reports', t: 'Economic Survey 2026-27 (Part 2) + 2 Phase-2 Descriptive Tests', h: 3.5 },
-      // WEEK 11
-      { w: 11, s: 'Paper-I (ESI)', t: 'Monetary and Fiscal Policy since reforms of 1991', h: 3.0 },
-      { w: 11, s: 'Paper-I (ESI)', t: 'Priorities and recommendations of Economic Survey and Union Budget; Indian Money and Financial Markets: Linkages with economy', h: 3.0 },
-      { w: 11, s: 'Paper-III (Finance)', t: 'Financial Markets — Primary and Secondary Markets (Forex, Money, Bond, Equity): functions, instruments, recent developments', h: 4.5 },
-      { w: 11, s: 'Paper-III (Management)', t: 'Motivation — Concept, importance; Content theories (Maslow, Alderfer ERG, McClelland, Herzberg two-factor)', h: 2.5 },
-      { w: 11, s: 'Paper-III (Management)', t: 'Motivation Process theories (Adams equity theory, Vroom expectancy theory)', h: 2.0 },
-      { w: 11, s: 'Mocks & Reports', t: '3 Full-Length Prelims Mocks + Sectional Speed Drills', h: 4.5 },
-      { w: 11, s: 'Mocks & Reports', t: 'Union Budget 2027-28 Highlights + 2 Phase-2 Descriptive Tests', h: 3.5 },
-      // WEEK 12
-      { w: 12, s: 'Paper-I (ESI)', t: 'Role of Indian banks and Reserve Bank in the development process', h: 2.5 },
-      { w: 12, s: 'Paper-I (ESI)', t: 'Public Finance; Political Economy', h: 3.0 },
-      { w: 12, s: 'Paper-III (Finance)', t: 'Financial Risk Management; Basics of Derivatives', h: 3.0 },
-      { w: 12, s: 'Paper-III (Finance)', t: 'Global financial markets and International Banking – broad trends and latest developments', h: 2.5 },
-      { w: 12, s: 'Paper-III (Management)', t: 'Leadership — Concept, Theories (Trait, Behavioural, Contingency, Charismatic, Transactional, Transformational)', h: 3.0 },
-      { w: 12, s: 'Paper-III (Management)', t: 'Emotional Intelligence: Concept, Importance, Dimensions', h: 2.0 },
-      { w: 12, s: 'Mocks & Reports', t: '3 Full-Length Prelims Mocks + Error Review', h: 4.5 },
-      { w: 12, s: 'Mocks & Reports', t: 'RBI Annual Report & Trend and Progress of Banking (Part 1) + 2 Phase-2 Descriptive Tests', h: 3.5 },
-      // WEEK 13
-      { w: 13, s: 'Paper-I (ESI)', t: 'Industrial Developments in India; Indian Agriculture; Services sector in India', h: 4.5 },
-      { w: 13, s: 'Paper-III (Finance)', t: 'Financial Inclusion; Alternate source of finance, private & social cost-benefit, Public-Private Partnership (PPP)', h: 3.0 },
-      { w: 13, s: 'Paper-III (Finance)', t: 'Corporate Governance in Banking Sector', h: 2.0 },
-      { w: 13, s: 'Paper-III (Management)', t: 'Analysis of Interpersonal Relationship (Transactional Analysis, Johari Window)', h: 2.0 },
-      { w: 13, s: 'Paper-III (Management)', t: 'Conflict: Concept, Sources, Types, Management of Conflict', h: 2.0 },
-      { w: 13, s: 'Mocks & Reports', t: '4 Full-Length Prelims Mocks + GA Drills', h: 6.0 },
-      { w: 13, s: 'Mocks & Reports', t: 'RBI Annual Report & Trend and Progress of Banking (Part 2) + 2 Phase-2 Descriptive Tests', h: 3.5 },
-      // WEEK 14
-      { w: 14, s: 'Paper-I (ESI)', t: 'Globalization – Opening up of the Indian Economy; Balance of Payments, Export-Import Policy', h: 3.0 },
-      { w: 14, s: 'Paper-I (ESI)', t: 'International Economic Institutions – IMF and World Bank', h: 2.5 },
-      { w: 14, s: 'Paper-III (Finance)', t: 'The Union Budget – Concepts, approach and broad trends', h: 2.0 },
-      { w: 14, s: 'Paper-III (Finance)', t: 'Basics of Accounting and Financial Statements – Balance Sheet, Profit and Loss, Cash Flow Statements', h: 3.5 },
-      { w: 14, s: 'Paper-III (Management)', t: 'Organizational Change: Concept, Kurt Lewin Theory of Change', h: 2.0 },
-      { w: 14, s: 'Paper-III (Management)', t: 'Organizational Development (OD): Organisational Change, Strategies for Change, Theories of Planned Change (Lewin, Action research, Positive model)', h: 2.5 },
-      { w: 14, s: 'Mocks & Reports', t: '4 Full-Length Prelims Mocks + Weak Area Drills', h: 6.0 },
-      { w: 14, s: 'Mocks & Reports', t: 'Government Schemes Compilation (Part 1) + 2 Phase-2 Descriptive Tests', h: 3.5 },
-      // WEEK 15
-      { w: 15, s: 'Paper-I (ESI)', t: 'WTO; Regional Economic Co-operation; International Economic Issues', h: 3.0 },
-      { w: 15, s: 'Paper-I (ESI)', t: 'Social Structure in India; Multiculturalism', h: 2.0 },
-      { w: 15, s: 'Paper-III (Finance)', t: 'Ratio Analysis (Debt to Equity, Debtor Days, Creditor Days, Inventory Turnover, ROA, ROE)', h: 3.0 },
-      { w: 15, s: 'Paper-III (Finance)', t: 'Inflation: Definition, trends, estimates, consequences and remedies (control)', h: 2.5 },
-      { w: 15, s: 'Paper-III (Management)', t: 'Ethics at the Workplace — Meaning, Theories (Utilitarianism, Rights & duties, Justice, Care, Virtue, Teleological, Egoism, Relativism)', h: 3.5 },
-      { w: 15, s: 'Paper-III (Management)', t: 'Moral issues in business (Compliance, Finance, HR, Marketing); Ethical Principles, Board Role, Code of Ethics & Code of Conduct', h: 2.5 },
-      { w: 15, s: 'Mocks & Reports', t: '4 Full-Length Prelims Mocks + Speed Calibration', h: 6.0 },
-      { w: 15, s: 'Mocks & Reports', t: 'Government Schemes Compilation (Part 2) + 2 Phase-2 Descriptive Tests', h: 3.5 },
-      // WEEK 16
-      { w: 16, s: 'Paper-I (ESI)', t: 'Demographic Trends; Urbanisation and Migration; Gender Issues; Social Justice', h: 3.5 },
-      { w: 16, s: 'Paper-III (Finance)', t: 'WPI-CPI – components and trends; Striking balance between inflation and growth through monetary & fiscal policies', h: 2.5 },
-      { w: 16, s: 'Paper-III (Finance)', t: 'RBI Website Circulars & BIS Material Catch-up', h: 2.5 },
-      { w: 16, s: 'Paper-III (Management)', t: 'Corporate Governance (Factors affecting Corporate Governance, Mechanisms of Corporate Governance)', h: 2.5 },
-      { w: 16, s: 'Paper-III (Management)', t: 'Communication (Process, Channels, Oral vs Written, Verbal vs Non-verbal, Upward/Downward/Lateral, Barriers, Role of IT)', h: 2.5 },
-      { w: 16, s: 'Mocks & Reports', t: '5 Full-Length Prelims Mocks + Final Exam Simulation', h: 7.5 },
       { w: 16, s: 'Mocks & Reports', t: 'Last 4 Months GA Rapid Revision (Dec–Mar) + 2 Phase-2 Descriptive Tests', h: 5.0 }
     ];
 
@@ -1380,172 +336,69 @@
       { id: 'desc_writing', label: 'Typed Descriptive Writing', sub: 'Timed Essay / Précis on Keyboard (30m)' }
     ];
 
-    /*************************************************************************
-     * 3. DATE & DAY-CAPACITY UTILITIES
-     *************************************************************************/
-    function parseISO(iso) {
-      const [y, m, d] = iso.split('-').map(Number);
-      return new Date(y, m - 1, d);
+    function parseISO(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
+    function toISO(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function addDays(iso, n) { const d = parseISO(iso); d.setDate(d.getDate() + n); return toISO(d); }
+    function diffDays(a, b) { return Math.round((parseISO(b) - parseISO(a)) / 86400000); }
+    function formatDisplayDate(iso) { return parseISO(iso).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); }
+    function getDateList(a, b) { const arr = []; for (let c = a; c <= b; c = addDays(c, 1)) arr.push(c); return arr; }
+    function nthSat(y, m, n) { const f = new Date(y, m - 1, 1); const d = new Date(y, m - 1, 1 + ((6 - f.getDay() + 7) % 7) + (n - 1) * 7); return d.getMonth() === m - 1 ? toISO(d) : null; }
+    function isOffDay(iso) { if (KERALA_BANK_HOLIDAYS[iso]) return true; const d = parseISO(iso); return d.getDay() === 0 || (d.getDay() === 6 && [nthSat(d.getFullYear(), d.getMonth() + 1, 2), nthSat(d.getFullYear(), d.getMonth() + 1, 4)].includes(iso)); }
+    function getDefaultDayType(iso) { if (KERALA_BANK_HOLIDAYS[iso]) return 'holiday'; const dow = parseISO(iso).getDay(); if (dow === 0 || (dow === 6 && isOffDay(iso))) return 'weekend'; if (isOffDay(addDays(iso, -1)) || isOffDay(addDays(iso, 1))) return 'travel'; return 'weekday'; }
+    function getDayProfile(iso, ov) {
+      const t = (ov && ov[iso]) || getDefaultDayType(iso);
+      if (t === 'weekend') return { type: 'weekend', weight: 13.0, label: 'Off Day 13h' };
+      if (t === 'holiday') return { type: 'holiday', weight: 13.0, label: 'Kerala Holiday 13h' };
+      if (t === 'travel') return { type: 'travel', weight: 2.5, label: 'Travel Day 2.5h' };
+      return { type: 'weekday', weight: 6.0, label: 'Working Day 6h' };
+    }
+    function getWeekForDate(iso) { const f = WEEKS_META.find((w) => iso >= w.start && iso <= w.end); return f ? f.week : 16; }
+    function getRealToday() { return toISO(new Date()); }
+    function getInitialDate() { const t = getRealToday(); return t < START_DATE ? START_DATE : (t > END_DATE ? END_DATE : t); }
+
+    function orderSubjects(items) {
+      const map = {}, order = [];
+      items.forEach((it) => { if (!map[it.s]) { map[it.s] = []; order.push(it.s); } map[it.s].push(it); });
+      const out = [];
+      let added = true;
+      while (added) { added = false; order.forEach((s) => { if (map[s].length) { out.push(map[s].shift()); added = true; } }); }
+      return out;
     }
 
-    function toISO(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function addDays(iso, n) {
-      const d = parseISO(iso);
-      d.setDate(d.getDate() + n);
-      return toISO(d);
-    }
-
-    function diffDays(a, b) {
-      return Math.round((parseISO(b) - parseISO(a)) / 86400000);
-    }
-
-    function formatDisplayDate(iso) {
-      return parseISO(iso).toLocaleDateString('en-IN', {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric'
-      });
-    }
-
-    function getDateList(startIso, endIso) {
-      const arr = [];
-      let cur = startIso;
-      while (cur <= endIso) {
-        arr.push(cur);
-        cur = addDays(cur, 1);
+    function buildInitialState(preserved = null) {
+      const doneMap = new Map();
+      if (preserved && Array.isArray(preserved.tasks)) {
+        preserved.tasks.forEach((t) => { if (t.completed) doneMap.set(`${t.subject}::${t.title}`, t.completedDate || t.assignedDate); });
       }
-      return arr;
-    }
-
-    function getNthSaturdayIso(year, month, n) {
-      const first = new Date(year, month - 1, 1);
-      const offset = (6 - first.getDay() + 7) % 7;
-      const day = 1 + offset + (n - 1) * 7;
-      const candidate = new Date(year, month - 1, day);
-      if (candidate.getMonth() !== month - 1) return null;
-      return toISO(candidate);
-    }
-
-    function isSecondOrFourthSaturday(iso) {
-      const d = parseISO(iso);
-      if (d.getDay() !== 6) return false;
-      const s2 = getNthSaturdayIso(d.getFullYear(), d.getMonth() + 1, 2);
-      const s4 = getNthSaturdayIso(d.getFullYear(), d.getMonth() + 1, 4);
-      return iso === s2 || iso === s4;
-    }
-
-    function isOffDay(iso) {
-      if (KERALA_BANK_HOLIDAYS[iso]) return true;
-      const dow = parseISO(iso).getDay();
-      if (dow === 0) return true; // Sunday
-      if (dow === 6 && isSecondOrFourthSaturday(iso)) return true; // 2nd or 4th Saturday
-      return false;
-    }
-
-    function getDefaultDayType(iso) {
-      if (KERALA_BANK_HOLIDAYS[iso]) return KERALA_BANK_HOLIDAYS[iso];
-      const dow = parseISO(iso).getDay();
-      if (dow === 0 || (dow === 6 && isSecondOrFourthSaturday(iso))) return 'weekend';
-      const prevIso = addDays(iso, -1);
-      const nextIso = addDays(iso, 1);
-      // Day before a holiday/off-day (evening travel home) or next working day after (travel back to office)
-      if (isOffDay(prevIso) || isOffDay(nextIso)) return 'travel';
-      return 'weekday';
-    }
-
-    function getDayProfile(iso, overrides) {
-      const type = (overrides && overrides[iso]) ? overrides[iso] : getDefaultDayType(iso);
-      if (type === 'weekend') return { type: 'weekend', label: 'Off Day (2nd/4th Sat & Sun) 13h', weight: 13.0 };
-      if (type === 'holiday') return { type: 'holiday', label: 'Kerala Bank Holiday 13h', weight: 13.0 };
-      if (type === 'travel') return { type: 'travel', label: 'Travel Day (Before/After Holiday) 2.5h', weight: 2.5 };
-      return { type: 'weekday', label: 'Working / Study Day 6h', weight: 6.0 };
-    }
-
-    function getWeekForDate(iso) {
-      const found = WEEKS_META.find((w) => iso >= w.start && iso <= w.end);
-      return found ? found.week : 1;
-    }
-
-    /*************************************************************************
-     * 4. LOCALSTORAGE STATE INITIALIZATION & CAPACITY DISTRIBUTION
-     *************************************************************************/
-    const STORAGE_KEY = 'rbi_2027_offline_pwa_v8_gk_7chunks';
-
-    function buildInitialState() {
+      const days = getDateList(START_DATE, END_DATE).map((iso) => ({ iso, cap: getDayProfile(iso, KERALA_BANK_HOLIDAYS).weight, used: 0 }));
+      const p1 = orderSubjects(BASE_CURRICULUM.filter((x) => x.w <= 8 && !doneMap.has(`${x.s}::${x.t}`)));
+      const p2 = orderSubjects(BASE_CURRICULUM.filter((x) => x.w >= 9 && !doneMap.has(`${x.s}::${x.t}`)));
       const tasks = [];
-      let idx = 1;
+      let idx = 1, cur = 0;
 
-      const allDays = getDateList(START_DATE, END_DATE).map((iso) => ({
-        iso,
-        cap: getDayProfile(iso, KERALA_BANK_HOLIDAYS).weight,
-        used: 0
-      }));
+      p1.forEach((it) => {
+        while (cur < days.length - 1 && days[cur].used + it.h > days[cur].cap + 1e-6) cur++;
+        days[cur].used += it.h;
+        tasks.push({ id: `topic_${idx++}`, week: getWeekForDate(days[cur].iso), phase: 'Phase 1', subject: it.s, title: it.t, hours: it.h, assignedDate: days[cur].iso, completed: false, completedDate: null, carriedOver: false, revisionsDone: [] });
+      });
 
-      // Preserve exact subject topic order while cycling subjects sequentially
-      function orderSubjectsInSequence(items) {
-        const bySubj = {};
-        const subjOrder = [];
-        items.forEach((it) => {
-          if (!bySubj[it.s]) { bySubj[it.s] = []; subjOrder.push(it.s); }
-          bySubj[it.s].push(it);
-        });
-        const ordered = [];
-        let added = true;
-        while (added) {
-          added = false;
-          subjOrder.forEach((s) => {
-            if (bySubj[s].length > 0) { ordered.push(bySubj[s].shift()); added = true; }
-          });
-        }
-        return ordered;
-      }
+      const p1Finish = tasks.length ? tasks[tasks.length - 1].assignedDate : START_DATE;
+      const p2Min = '2027-02-01' > addDays(p1Finish, 1) ? '2027-02-01' : addDays(p1Finish, 1);
+      while (cur < days.length && days[cur].iso < p2Min) cur++;
 
-      const phase1Items = orderSubjectsInSequence(CURRICULUM.filter((c) => c.w <= 8));
-      const phase2Items = orderSubjectsInSequence(CURRICULUM.filter((c) => c.w >= 9));
+      p2.forEach((it) => {
+        while (cur < days.length - 1 && days[cur].used + it.h > days[cur].cap + 1e-6) cur++;
+        days[cur].used += it.h;
+        tasks.push({ id: `topic_${idx++}`, week: getWeekForDate(days[cur].iso), phase: 'Phase 2', subject: it.s, title: it.t, hours: it.h, assignedDate: days[cur].iso, completed: false, completedDate: null, carriedOver: false, revisionsDone: [] });
+      });
 
-      let dayCursor = 0;
+      doneMap.forEach((cDate, key) => {
+        const [subject, title] = key.split('::');
+        const base = BASE_CURRICULUM.find((x) => x.s === subject && x.t === title) || { w: 1, h: 1.0 };
+        tasks.push({ id: `done_${idx++}`, week: base.w, phase: base.w <= 8 ? 'Phase 1' : 'Phase 2', subject, title, hours: base.h, assignedDate: cDate || START_DATE, completed: true, completedDate: cDate || START_DATE, carriedOver: false, revisionsDone: [] });
+      });
 
-      function scheduleBlock(orderedItems, minStartIso) {
-        while (dayCursor < allDays.length && allDays[dayCursor].iso < minStartIso) {
-          dayCursor++;
-        }
-        orderedItems.forEach((item) => {
-          while (
-            dayCursor < allDays.length - 1 &&
-            allDays[dayCursor].used + item.h > allDays[dayCursor].cap + 1e-6
-          ) {
-            dayCursor++;
-          }
-          const targetDay = allDays[dayCursor];
-          targetDay.used += item.h;
-
-          tasks.push({
-            id: `topic_${idx++}`,
-            week: getWeekForDate(targetDay.iso),
-            phase: item.w <= 8 ? 'Phase 1' : 'Phase 2',
-            subject: item.s,
-            title: item.t,
-            hours: item.h,
-            assignedDate: targetDay.iso,
-            completed: false,
-            completedDate: null,
-            carriedOver: false,
-            revisionsDone: []
-          });
-        });
-      }
-
-      scheduleBlock(phase1Items, START_DATE);
-      scheduleBlock(phase2Items, '2027-02-01');
-
-      return { tasks, habits: {}, dayOverrides: { ...KERALA_BANK_HOLIDAYS }, darkMode: false };
+      return { tasks, habits: (preserved && preserved.habits) || {}, dayOverrides: { ...KERALA_BANK_HOLIDAYS, ...((preserved && preserved.dayOverrides) || {}) }, darkMode: !!(preserved && preserved.darkMode) };
     }
 
     let appState = loadState();
@@ -1553,754 +406,123 @@
     let selectedDate = getInitialDate();
     let selectedWeek = getWeekForDate(selectedDate);
 
-    function getRealToday() {
-      return toISO(new Date());
-    }
-
-    function getInitialDate() {
-      const today = getRealToday();
-      if (today >= START_DATE && today <= END_DATE) return today;
-      return today > END_DATE ? END_DATE : START_DATE;
-    }
-
-    // Label for the chip next to the date. Only says "Today" when the selected day really is today.
-    function getTodayChipLabel() {
-      const today = getRealToday();
-      if (selectedDate === today) return 'Today';
-      if (today < START_DATE) return 'Day 1';
-      if (today > END_DATE) return 'Latest';
-      return '\u21A9 Today';
-    }
-
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.tasks) && parsed.tasks.length > 0) {
-            return parsed;
-          }
-        }
-      } catch (e) {}
-      const init = buildInitialState();
-      saveState(init);
-      return init;
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const p = JSON.parse(raw); if (p && Array.isArray(p.tasks)) return p; } } catch (e) {}
+      const init = buildInitialState(); saveState(init); return init;
     }
+    function saveState(st = appState) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {} }
 
-    function saveState(st = appState) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
-      } catch (e) {}
+    function applyTheme() { document.documentElement.classList.toggle('dark', !!appState.darkMode); }
+    function toggleTheme() { appState.darkMode = !appState.darkMode; applyTheme(); saveState(); }
+    function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2600); }
+
+    function toggleHabit(d, id) { appState.habits[d] = appState.habits[d] || {}; appState.habits[d][id] = !appState.habits[d][id]; saveState(); renderApp(); }
+    function toggleTask(id) {
+      const t = appState.tasks.find((x) => x.id === id); if (!t) return;
+      t.completed = !t.completed; t.completedDate = t.completed ? selectedDate : null; if (!t.completed) t.revisionsDone = [];
+      saveState(); renderApp();
     }
+    function changeDayType(d, v) { appState.dayOverrides[d] = v; saveState(); renderApp(); }
+    function shiftDate(delta) { const n = addDays(selectedDate, delta); if (n < START_DATE || n > END_DATE) return; selectedDate = n; selectedWeek = getWeekForDate(n); renderApp(); }
+    function jumpToToday() { selectedDate = getInitialDate(); selectedWeek = getWeekForDate(selectedDate); renderApp(); }
+    function switchTab(tab) { activeTab = tab; document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab)); renderApp(); }
 
-    /*************************************************************************
-     * 5. THEME & TOAST
-     *************************************************************************/
-    function applyTheme() {
-      const html = document.documentElement;
-      const icon = document.getElementById('theme-icon');
-      if (appState.darkMode) {
-        html.classList.add('dark');
-        if (icon) icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
-      } else {
-        html.classList.remove('dark');
-        if (icon) icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-      }
-    }
-    applyTheme();
-
-    function toggleTheme() {
-      appState.darkMode = !appState.darkMode;
-      applyTheme();
-      saveState();
-    }
-
-    let toastTimeout = null;
-    function showToast(text) {
-      const el = document.getElementById('toast');
-      el.textContent = text;
-      el.classList.add('show');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => el.classList.remove('show'), 2800);
-    }
-
-    /*************************************************************************
-     * 6. SUBJECT BADGES & ACTIONS
-     *************************************************************************/
-    function getBadgeClass(subj) {
-      if (subj.includes('Quant')) return 'badge-quant';
-      if (subj.includes('Reasoning')) return 'badge-reasoning';
-      if (subj.includes('English')) return 'badge-english';
-      if (subj === 'GK') return 'badge-gk';
-      if (subj.includes('ESI')) return 'badge-esi';
-      if (subj.includes('Finance')) return 'badge-finance';
-      if (subj.includes('Management')) return 'badge-mgmt';
-      return 'badge-mocks';
-    }
-
-    function toggleHabit(dateIso, habitId) {
-      if (!appState.habits[dateIso]) appState.habits[dateIso] = {};
-      appState.habits[dateIso][habitId] = !appState.habits[dateIso][habitId];
-      saveState();
-      renderApp();
-    }
-
-    function toggleTask(taskId) {
-      const task = appState.tasks.find((t) => t.id === taskId);
-      if (!task) return;
-      task.completed = !task.completed;
-      if (task.completed) {
-        task.completedDate = selectedDate;
-        task.carriedOver = false;
-        showToast('Completed! Added to Day-3, Day-7 & Day-21 revision queue.');
-      } else {
-        task.completedDate = null;
-        task.revisionsDone = [];
-      }
-      saveState();
-      renderApp();
-    }
-
-    function getDueRevisions(refDate) {
-      const intervals = [3, 7, 21];
-      const due = [];
-      appState.tasks.forEach((task) => {
-        if (!task.completed || !task.completedDate) return;
-        const elapsed = diffDays(task.completedDate, refDate);
-        intervals.forEach((iv) => {
-          if (elapsed >= iv && !(task.revisionsDone || []).includes(iv)) {
-            due.push({ task, interval: iv, overdue: elapsed - iv });
-          }
-        });
+    function getDueRevisions(ref) {
+      const out = [];
+      appState.tasks.forEach((t) => {
+        if (!t.completed || !t.completedDate) return;
+        const el = diffDays(t.completedDate, ref);
+        [3, 7, 21].forEach((iv) => { if (el >= iv && !(t.revisionsDone || []).includes(iv)) out.push({ task: t, interval: iv, overdue: el - iv }); });
       });
-      return due.sort((a, b) => b.overdue - a.overdue);
+      return out.sort((a, b) => b.overdue - a.overdue);
     }
-
-    function markRevisionDone(taskId, interval) {
-      const task = appState.tasks.find((t) => t.id === taskId);
-      if (!task) return;
-      if (!task.revisionsDone) task.revisionsDone = [];
-      if (!task.revisionsDone.includes(interval)) {
-        task.revisionsDone.push(interval);
-      }
-      saveState();
-      showToast(`Day-${interval} revision completed!`);
-      renderApp();
-    }
-
-    function pushIncompleteToWeekend(includePast) {
-      const toMove = appState.tasks.filter((t) => {
-        if (t.completed) return false;
-        return includePast ? t.assignedDate <= selectedDate : t.assignedDate === selectedDate;
-      });
-
-      if (toMove.length === 0) {
-        showToast('No incomplete topics to push.');
-        return;
-      }
-
-      const targets = [];
-      let cursor = addDays(selectedDate, 1);
-      while (cursor <= END_DATE && targets.length < 4) {
-        const prof = getDayProfile(cursor, appState.dayOverrides);
-        if (prof.type === 'weekend' || prof.type === 'holiday') {
-          targets.push(cursor);
-        }
-        cursor = addDays(cursor, 1);
-      }
-
-      if (targets.length === 0) {
-        const next = addDays(selectedDate, 1);
-        if (next <= END_DATE) targets.push(next);
-      }
-
-      if (targets.length === 0) {
-        showToast('Already at the final day of the schedule.');
-        return;
-      }
-
-      toMove.forEach((task) => {
-        let bestDate = targets[0];
-        let lowestLoad = Infinity;
-        targets.forEach((dIso) => {
-          const load = appState.tasks
-            .filter((x) => !x.completed && x.assignedDate === dIso)
-            .reduce((s, x) => s + x.hours, 0);
-          if (load < lowestLoad) {
-            lowestLoad = load;
-            bestDate = dIso;
-          }
-        });
-        task.assignedDate = bestDate;
-        task.week = getWeekForDate(bestDate);
-        task.carriedOver = true;
-      });
-
-      saveState();
-      const label = [...new Set(targets.slice(0, 2))].map(formatDisplayDate).join(' & ');
-      showToast(`Pushed ${toMove.length} topic(s) to ${label}`);
-      renderApp();
-    }
-
-    function changeDayType(dateIso, newType) {
-      appState.dayOverrides[dateIso] = newType;
-      saveState();
-      renderApp();
-    }
-
-    function reassignTaskDate(taskId, newIso) {
-      const task = appState.tasks.find((t) => t.id === taskId);
-      if (!task) return;
-      task.assignedDate = newIso;
-      task.week = getWeekForDate(newIso);
-      task.carriedOver = true;
-      saveState();
-      showToast(`Moved to ${formatDisplayDate(newIso)}`);
-      renderApp();
-    }
-
-    function shiftDate(delta) {
-      const next = addDays(selectedDate, delta);
-      if (next < START_DATE || next > END_DATE) {
-        showToast('Schedule spans Dec 7, 2026 – Mar 31, 2027');
-        return;
-      }
-      selectedDate = next;
-      selectedWeek = getWeekForDate(selectedDate);
-      renderApp();
-    }
-
-    function jumpToToday() {
-      selectedDate = getInitialDate();
-      selectedWeek = getWeekForDate(selectedDate);
-      renderApp();
-    }
-
-    /*************************************************************************
-     * 7. VIEW RENDERING (TODAY, WEEKLY, MONTHLY, REVISION)
-     *************************************************************************/
-    function switchTab(tab) {
-      activeTab = tab;
-      document.querySelectorAll('.nav-item').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
-      });
-      renderApp();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function updateHeaderStats() {
-      const total = appState.tasks.length;
-      const done = appState.tasks.filter((t) => t.completed).length;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      document.getElementById('readiness-pill').textContent = `${pct}% Ready`;
-
-      const nowIso = getRealToday();
-      const dGradeA = diffDays(nowIso, '2027-01-18');
-      const dGradeB = diffDays(nowIso, '2027-04-01');
-      const gAStr = dGradeA > 0 ? `Grade A: ${dGradeA}d` : dGradeA === 0 ? 'Grade A Today' : 'Grade A Done';
-      const gBStr = dGradeB > 0 ? `Grade B P1: ${dGradeB}d` : 'Grade B P1 Window';
-      document.getElementById('header-sub').textContent = `${gAStr} • ${gBStr}`;
-
-      const dueCount = getDueRevisions(selectedDate).length;
-      const revBadge = document.getElementById('rev-nav-badge');
-      if (dueCount > 0) {
-        revBadge.style.display = 'inline-block';
-        revBadge.textContent = dueCount;
-      } else {
-        revBadge.style.display = 'none';
-      }
-    }
+    function markRevisionDone(id, iv) { const t = appState.tasks.find((x) => x.id === id); if (!t) return; t.revisionsDone = [...new Set([...(t.revisionsDone || []), iv])]; saveState(); renderApp(); }
 
     function renderApp() {
-      updateHeaderStats();
-      const main = document.getElementById('app-main');
-      if (activeTab === 'today') main.innerHTML = renderTodayView();
-      else if (activeTab === 'weekly') main.innerHTML = renderWeeklyView();
-      else if (activeTab === 'monthly') main.innerHTML = renderMonthlyView();
-      else if (activeTab === 'revision') main.innerHTML = renderRevisionView();
-    }
-
-    /* ---------------- TODAY VIEW ---------------- */
-    function renderTodayView() {
-      const prof = getDayProfile(selectedDate, appState.dayOverrides);
-      const dayTasks = appState.tasks.filter((t) => t.assignedDate === selectedDate);
-      const pastOverdue = appState.tasks.filter((t) => !t.completed && t.assignedDate < selectedDate);
-      const habits = appState.habits[selectedDate] || {};
-      const dueRevs = getDueRevisions(selectedDate);
-
-      const doneCount = dayTasks.filter((t) => t.completed).length;
-      const totalH = dayTasks.reduce((s, t) => s + t.hours, 0).toFixed(1);
-      const doneH = dayTasks.filter((t) => t.completed).reduce((s, t) => s + t.hours, 0).toFixed(1);
-      const pct = dayTasks.length ? Math.round((doneCount / dayTasks.length) * 100) : 100;
-
-      return `
-        <!-- Date & Capacity Card -->
-        <section class="card">
-          <div class="date-nav">
-            <button class="btn-icon" onclick="shiftDate(-1)" aria-label="Previous Day">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <div class="date-nav-center">
-              <div class="date-title-row">
-                <h2 class="date-title">${formatDisplayDate(selectedDate)}</h2>
-                <button class="btn-today-chip ${selectedDate === getRealToday() ? 'is-today' : ''}" onclick="jumpToToday()">${getTodayChipLabel()}</button>
-              </div>
-              <div class="date-meta-sub">Week ${getWeekForDate(selectedDate)} of 16 • ${doneCount}/${dayTasks.length} Topics (${doneH}/${totalH}h)</div>
-            </div>
-            <button class="btn-icon" onclick="shiftDate(1)" aria-label="Next Day">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-
-          <div class="day-type-bar">
-            <select class="day-type-select ${prof.type}" onchange="changeDayType('${selectedDate}', this.value)" aria-label="Day Capacity Type">
-              <option value="weekday" ${prof.type === 'weekday' ? 'selected' : ''}>Working Day 6h</option>
-              <option value="travel" ${prof.type === 'travel' ? 'selected' : ''}>Travel Day 2.5h (Before/After Off Day)</option>
-              <option value="weekend" ${prof.type === 'weekend' ? 'selected' : ''}>2nd/4th Sat & Sun 13h</option>
-              <option value="holiday" ${prof.type === 'holiday' ? 'selected' : ''}>Kerala Bank Holiday 13h</option>
-            </select>
-            <span style="font-size:12px;font-weight:700;color:var(--emerald);">${pct}% Completed</span>
-          </div>
-
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${pct}%"></div>
-          </div>
-
-          ${getRealToday() < START_DATE && selectedDate === START_DATE ? `
-            <div class="milestone-box">🚀 Your plan starts ${diffDays(getRealToday(), START_DATE) === 1 ? 'tomorrow' : 'in ' + diffDays(getRealToday(), START_DATE) + ' days'} (${formatDisplayDate(START_DATE)}). This is Day 1 — nothing is overdue yet.</div>
-          ` : ''}
-
-          ${selectedDate === '2027-01-18' ? `
-            <div class="milestone-box">🎯 RBI Grade A CBT Exam Day (Jan 18, 2027) — Treat as your real benchmark checkpoint!</div>
-          ` : ''}
-        </section>
-
-        <!-- Overdue Rollover Banner -->
-        ${pastOverdue.length > 0 ? `
-          <section class="alert-banner">
-            <div>
-              <div class="alert-title">${pastOverdue.length} Incomplete Topic(s) Carried Over from Past Days</div>
-              <div class="alert-desc">Move unchecked backlog into your next Saturday/Sunday 13h weekend slots.</div>
-            </div>
-            <button class="btn-amber" onclick="pushIncompleteToWeekend(true)">Push Backlog to Weekend</button>
-          </section>
-        ` : ''}
-
-        <!-- Daily Non-Negotiables -->
-        <section class="card">
-          <div class="card-header">
-            <span class="section-label">Daily Non-Negotiables</span>
-            <span style="font-size:12px;font-weight:700;color:var(--text-subtle);">
-              ${DAILY_HABITS.filter((h) => habits[h.id]).length}/${DAILY_HABITS.length} Done
-            </span>
-          </div>
-          <div class="habits-grid">
-            ${DAILY_HABITS.map((h) => {
-              const checked = !!habits[h.id];
-              return `
-                <div class="habit-item ${checked ? 'checked' : ''}" onclick="toggleHabit('${selectedDate}', '${h.id}')">
-                  <div class="checkbox-box ${checked ? 'checked' : ''}">
-                    ${checked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
-                  </div>
-                  <div>
-                    <div class="habit-label">${h.label}</div>
-                    <div class="habit-sub">${h.sub}</div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </section>
-
-        <!-- Due Spaced Revision Reminders Today -->
-        ${dueRevs.length > 0 ? `
-          <section class="card">
-            <div class="card-header">
-              <span class="section-label">Due Spaced Revisions Today (${dueRevs.length})</span>
-              <button class="btn-today-chip" onclick="switchTab('revision')">View All</button>
-            </div>
-            <div class="task-list">
-              ${dueRevs.slice(0, 5).map((r) => `
-                <div class="task-row">
-                  <div class="task-body">
-                    <div class="task-badges">
-                      <span class="badge ${getBadgeClass(r.task.subject)}">${r.task.subject}</span>
-                      <span class="badge badge-carried">Day-${r.interval} Review</span>
-                    </div>
-                    <div class="task-title">${r.task.title}</div>
-                  </div>
-                  <button class="btn-emerald" onclick="markRevisionDone('${r.task.id}', ${r.interval})">Mark Revised</button>
-                </div>
-              `).join('')}
-            </div>
-          </section>
-        ` : ''}
-
-        <!-- Today's Scheduled Syllabus Targets -->
-        <section class="card">
-          <div class="card-header">
-            <span class="section-label">Today's Syllabus Targets</span>
-            ${dayTasks.some((t) => !t.completed) ? `
-              <button class="btn-outline" onclick="pushIncompleteToWeekend(false)">
-                <span>Push Incomplete to Weekend →</span>
-              </button>
-            ` : ''}
-          </div>
-
-          ${dayTasks.length === 0 ? `
-            <div class="empty-state">No topics assigned on this date. Use this window for revision, mocks, or reassign topics in the Weekly tab.</div>
-          ` : `
-            <div class="task-list">
-              ${dayTasks.map((t) => renderTaskRow(t, false)).join('')}
-            </div>
-          `}
-        </section>
-      `;
-    }
-
-    function renderTaskRow(task, showDate) {
-      return `
-        <div class="task-row ${task.completed ? 'done' : ''}">
-          <button class="checkbox-box ${task.completed ? 'checked' : ''}" onclick="toggleTask('${task.id}')" aria-label="Toggle Complete">
-            ${task.completed ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
-          </button>
-          <div class="task-body">
-            <div class="task-badges">
-              <span class="badge ${getBadgeClass(task.subject)}">${task.subject}</span>
-              <span class="task-hours">${task.hours}h</span>
-              ${task.carriedOver && !task.completed ? '<span class="badge badge-carried">Pushed</span>' : ''}
-              ${showDate ? `<span class="task-hours">• ${formatDisplayDate(task.assignedDate)}</span>` : ''}
-            </div>
-            <div class="task-title">${task.title}</div>
-          </div>
-        </div>
-      `;
-    }
-
-    /* ---------------- WEEKLY TARGETS VIEW (WEEKS 1–16) ---------------- */
-    function renderWeeklyView() {
-      const wkMeta = WEEKS_META.find((w) => w.week === selectedWeek) || WEEKS_META[0];
-      const weekTasks = appState.tasks.filter((t) => t.week === selectedWeek);
-      const doneCount = weekTasks.filter((t) => t.completed).length;
-      const pct = weekTasks.length ? Math.round((doneCount / weekTasks.length) * 100) : 0;
-      const subjects = [...new Set(weekTasks.map((t) => t.subject))];
-      const weekDays = getDateList(wkMeta.start, wkMeta.end);
-
-      return `
-        <section class="card">
-          <div class="card-header">
-            <span class="section-label">16-Week Target Selector</span>
-            <span class="badge ${wkMeta.phase === 'Phase 1' ? 'badge-quant' : 'badge-esi'}">${wkMeta.phase}</span>
-          </div>
-
-          <div class="week-strip">
-            ${WEEKS_META.map((w) => {
-              const wt = appState.tasks.filter((t) => t.week === w.week);
-              const wd = wt.filter((t) => t.completed).length;
-              return `
-                <button class="week-pill ${w.week === selectedWeek ? 'active' : ''}" onclick="selectWeek(${w.week})">
-                  <div class="week-pill-title">W${w.week}</div>
-                  <div class="week-pill-sub">${wd}/${wt.length}</div>
-                </button>
-              `;
-            }).join('')}
-          </div>
-
-          <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-            <div>
-              <div style="font-size:15px;font-weight:700;">${wkMeta.label}</div>
-              <div style="font-size:12px;color:var(--text-subtle);">${doneCount} of ${weekTasks.length} topics complete • ${weekTasks.reduce((s, t) => s + t.hours, 0).toFixed(1)}h load</div>
-            </div>
-            <span style="font-size:14px;font-weight:800;color:var(--emerald);">${pct}%</span>
-          </div>
-
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${pct}%"></div>
-          </div>
-        </section>
-
-        ${subjects.map((subj) => {
-          const items = weekTasks.filter((t) => t.subject === subj);
-          const sDone = items.filter((t) => t.completed).length;
-          return `
-            <section class="card">
-              <div class="card-header">
-                <span class="badge ${getBadgeClass(subj)}">${subj}</span>
-                <span style="font-size:12px;font-weight:700;color:var(--text-subtle);">${sDone}/${items.length} Done</span>
-              </div>
-              <div class="task-list">
-                ${items.map((t) => `
-                  <div class="task-row ${t.completed ? 'done' : ''}">
-                    <button class="checkbox-box ${t.completed ? 'checked' : ''}" onclick="toggleTask('${t.id}')" aria-label="Toggle Complete">
-                      ${t.completed ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
-                    </button>
-                    <div class="task-body">
-                      <div class="task-title">${t.title}</div>
-                      <div class="task-hours" style="margin-top:2px;">${t.hours}h ${t.carriedOver && !t.completed ? '• Pushed' : ''}</div>
-                    </div>
-                    <select class="day-assign-select" onchange="reassignTaskDate('${t.id}', this.value)" aria-label="Assign Day">
-                      ${weekDays.map((d) => {
-                        const p = getDayProfile(d, appState.dayOverrides);
-                        const mark = p.type === 'weekend' || p.type === 'holiday' ? '★' : p.type === 'travel' ? '✈' : '';
-                        return `<option value="${d}" ${t.assignedDate === d ? 'selected' : ''}>
-                          ${parseISO(d).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric' })} ${mark}
-                        </option>`;
-                      }).join('')}
-                    </select>
-                  </div>
-                `).join('')}
-              </div>
-            </section>
-          `;
-        }).join('')}
-      `;
-    }
-
-    function selectWeek(w) {
-      selectedWeek = w;
-      renderApp();
-    }
-
-    /* ---------------- MONTHLY OVERVIEW & HEATMAP ---------------- */
-    function renderMonthlyView() {
-      const months = [
-        {
-          ym: '2026-12',
-          title: 'December 2026',
-          tag: 'Weeks 1–4 • Phase 1 Core Base',
-          desc: 'Number System, Simplification, Arithmetic Core, Basic Reasoning, Grammar Granth & 7-Part Aug–Oct GK',
-          milestone: 'Prepares core foundation ahead of Jan 18 Grade A CBT'
-        },
-        {
-          ym: '2027-01',
-          title: 'January 2027',
-          tag: 'Weeks 5–8 • Grade A Exam & Phase 1 Complete',
-          desc: 'Prelims & Mains DI, Puzzles & Seating, Perfection 11 & 7-Part Oct–Nov + Static GK Catch-up',
-          milestone: '🎯 Jan 18: RBI Grade A Exam • Feb 12: Entire Phase 1 Syllabus Complete'
-        },
-        {
-          ym: '2027-02',
-          title: 'February 2027',
-          tag: 'Weeks 9–12 • Notification & Phase 2 Launch',
-          desc: 'ESI Core, Financial System & Markets, OB/Motivation/Leadership + 12 Prelims Full Mocks',
-          milestone: '📢 Feb 1: RBI Grade B 2027 Notification & Prelims Mock Phase'
-        },
-        {
-          ym: '2027-03',
-          title: 'March 2027',
-          tag: 'Weeks 13–16 • Phase 2 Complete & Final Sprint',
-          desc: 'Accounting/Ratios, Ethics/Governance, Schemes/Reports + 17 Prelims Full Mocks',
-          milestone: '🏁 Mar 23: Entire Phase 2 Syllabus Complete • Apr 1: Grade B Phase 1'
-        }
-      ];
-
-      return months.map((m) => {
-        const mTasks = appState.tasks.filter((t) => t.assignedDate.startsWith(m.ym));
-        const mDone = mTasks.filter((t) => t.completed).length;
-        const pct = mTasks.length ? Math.round((mDone / mTasks.length) * 100) : 0;
-
-        // Build calendar grid for month
-        const [year, month] = m.ym.split('-').map(Number);
-        const firstDay = new Date(year, month - 1, 1);
-        const lastDay = new Date(year, month, 0);
-        const startOffset = (firstDay.getDay() + 6) % 7; // Mon=0 ... Sun=6
-        const cells = [];
-        for (let i = 0; i < startOffset; i++) cells.push(null);
-        for (let d = 1; d <= lastDay.getDate(); d++) {
-          cells.push(`${m.ym}-${String(d).padStart(2, '0')}`);
-        }
-
-        return `
-          <section class="card">
-            <div class="card-header" style="align-items:flex-start;">
-              <div>
-                <span class="badge badge-quant">${m.tag}</span>
-                <h3 style="font-size:16px;font-weight:700;margin-top:6px;">${m.title}</h3>
-                <p style="font-size:12px;color:var(--text-subtle);margin-top:2px;">${m.desc}</p>
-              </div>
-              <div style="text-align:right;flex-shrink:0;">
-                <div style="font-size:17px;font-weight:800;color:var(--emerald);">${pct}%</div>
-                <div style="font-size:11px;color:var(--text-subtle);">${mDone}/${mTasks.length}</div>
-              </div>
-            </div>
-
-            <div class="progress-track">
-              <div class="progress-fill" style="width:${pct}%"></div>
-            </div>
-
-            <div class="milestone-box">${m.milestone}</div>
-
-            <!-- Compact Calendar Heatmap (Tap any date to jump to Today View) -->
-            <div class="cal-grid">
-              ${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d) => `<div class="cal-dow">${d}</div>`).join('')}
-              ${cells.map((iso) => {
-                if (!iso || iso < START_DATE || iso > END_DATE) {
-                  return `<div class="cal-cell empty">${iso ? Number(iso.slice(8)) : ''}</div>`;
-                }
-                const dtTasks = appState.tasks.filter((t) => t.assignedDate === iso);
-                const dtDone = dtTasks.filter((t) => t.completed).length;
-                const prof = getDayProfile(iso, appState.dayOverrides);
-                let cls = '';
-                if (dtTasks.length > 0 && dtDone === dtTasks.length) cls = 'done-all';
-                else if (dtDone > 0) cls = 'done-part';
-                if (prof.type === 'travel') cls += ' travel-day';
-
-                return `
-                  <div class="cal-cell ${cls}" onclick="openDateFromCalendar('${iso}')" title="${formatDisplayDate(iso)} (${prof.label})">
-                    <span>${Number(iso.slice(8))}</span>
-                    <span class="cal-cell-dot">${dtDone}/${dtTasks.length}</span>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </section>
-        `;
-      }).join('');
-    }
-
-    function openDateFromCalendar(iso) {
-      selectedDate = iso;
-      selectedWeek = getWeekForDate(iso);
-      switchTab('today');
-    }
-
-    /* ---------------- SPACED REVISION QUEUE VIEW ---------------- */
-    function renderRevisionView() {
-      const due = getDueRevisions(selectedDate);
-      const completedTopics = appState.tasks.filter((t) => t.completed);
-
-      return `
-        <section class="card">
-          <div class="card-header">
-            <div>
-              <h2 style="font-size:16px;font-weight:700;">Spaced Revision Queue</h2>
-              <p style="font-size:12px;color:var(--text-subtle);margin-top:2px;">
-                Automatic Day-3, Day-7, and Day-21 retention checkpoints relative to ${formatDisplayDate(selectedDate)}.
-              </p>
-            </div>
-            <span class="badge badge-carried">${due.length} Due</span>
-          </div>
-
-          ${due.length === 0 ? `
-            <div class="empty-state">
-              No revisions overdue as of ${formatDisplayDate(selectedDate)}. Check off syllabus topics in Today or Weekly view to schedule automatic Day-3, Day-7, and Day-21 reviews.
-            </div>
-          ` : `
-            <div class="task-list">
-              ${due.map((r) => `
-                <div class="task-row">
-                  <div class="task-body">
-                    <div class="task-badges">
-                      <span class="badge ${getBadgeClass(r.task.subject)}">${r.task.subject}</span>
-                      <span class="badge badge-carried">Day-${r.interval} Checkpoint</span>
-                      ${r.overdue > 0 ? `<span class="task-hours">(${r.overdue}d overdue)</span>` : ''}
-                    </div>
-                    <div class="task-title">${r.task.title}</div>
-                  </div>
-                  <button class="btn-emerald" onclick="markRevisionDone('${r.task.id}', ${r.interval})">Mark Revised</button>
-                </div>
-              `).join('')}
-            </div>
-          `}
-        </section>
-
-        <section class="card">
-          <div class="card-header">
-            <span class="section-label">Completed Topics Revision Tracker (${completedTopics.length})</span>
-          </div>
-          ${completedTopics.length === 0 ? `
-            <div class="empty-state">Completed topics will appear here with their 3-day, 7-day, and 21-day revision badges.</div>
-          ` : `
-            <div class="task-list">
-              ${completedTopics.slice(0, 40).map((t) => {
-                const doneArr = t.revisionsDone || [];
-                return `
-                  <div class="task-row">
-                    <div class="task-body">
-                      <div class="task-badges">
-                        <span class="badge ${getBadgeClass(t.subject)}">${t.subject}</span>
-                        ${[3, 7, 21].map((iv) => `
-                          <span class="badge ${doneArr.includes(iv) ? 'badge-english' : 'badge-carried'}">
-                            D${iv}: ${doneArr.includes(iv) ? '✓' : 'Pending'}
-                          </span>
-                        `).join('')}
-                      </div>
-                      <div class="task-title">${t.title}</div>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `}
-        </section>
-      `;
-    }
-
-    /*************************************************************************
-     * 8. BACKUP, IMPORT, RESET & MODAL HANDLERS
-     *************************************************************************/
-    function openSetupModal() {
-      document.getElementById('setup-modal').classList.add('open');
-    }
-
-    function closeSetupModal() {
-      document.getElementById('setup-modal').classList.remove('open');
-      toggleResetConfirm(false);
-    }
-
-    function toggleResetConfirm(show) {
-      const row = document.getElementById('reset-confirm-row');
-      if (row) row.style.display = show ? 'flex' : 'none';
-    }
-
-    function executeReset() {
-      appState = buildInitialState();
       applyTheme();
-      saveState();
-      closeSetupModal();
-      renderApp();
-      showToast('All progress reset to initial 16-week schedule.');
+      const total = appState.tasks.length;
+      const done = appState.tasks.filter((t) => t.completed).length;
+      document.getElementById('readiness-pill').textContent = `${total ? Math.round((done / total) * 100) : 0}% Ready`;
+      const due = getDueRevisions(selectedDate);
+      const badge = document.getElementById('rev-nav-badge');
+      badge.style.display = due.length ? 'inline-block' : 'none';
+      badge.textContent = due.length;
+
+      const main = document.getElementById('app-main');
+      if (activeTab === 'today') {
+        const prof = getDayProfile(selectedDate, appState.dayOverrides);
+        const dayTasks = appState.tasks.filter((t) => !t.completed && t.assignedDate === selectedDate);
+        const habits = appState.habits[selectedDate] || {};
+        main.innerHTML = `
+          <section class="card">
+            <div class="date-nav">
+              <button class="btn-icon" onclick="shiftDate(-1)">‹</button>
+              <div class="date-nav-center">
+                <div class="date-title-row"><h2 class="date-title">${formatDisplayDate(selectedDate)}</h2><button class="btn-today-chip" onclick="jumpToToday()">Today</button></div>
+                <div class="date-meta-sub">Week ${getWeekForDate(selectedDate)} • ${prof.label}</div>
+              </div>
+              <button class="btn-icon" onclick="shiftDate(1)">›</button>
+            </div>
+            <select class="day-type-select ${prof.type}" onchange="changeDayType('${selectedDate}', this.value)">
+              <option value="weekday" ${prof.type === 'weekday' ? 'selected' : ''}>Working Day 6h</option>
+              <option value="travel" ${prof.type === 'travel' ? 'selected' : ''}>Travel Day 2.5h</option>
+              <option value="weekend" ${prof.type === 'weekend' ? 'selected' : ''}>Off Day 13h</option>
+              <option value="holiday" ${prof.type === 'holiday' ? 'selected' : ''}>Kerala Holiday 13h</option>
+            </select>
+          </section>
+          <section class="card">
+            <div class="card-header"><span class="section-label">Daily Non-Negotiables</span></div>
+            <div class="habits-grid">${DAILY_HABITS.map((h) => `<div class="habit-item ${habits[h.id] ? 'checked' : ''}" onclick="toggleHabit('${selectedDate}','${h.id}')"><div class="checkbox-box ${habits[h.id] ? 'checked' : ''}">${habits[h.id] ? '✓' : ''}</div><div><div class="habit-label">${h.label}</div><div class="habit-sub">${h.sub}</div></div></div>`).join('')}</div>
+          </section>
+          <section class="card">
+            <div class="card-header"><span class="section-label">Scheduled Topics (${dayTasks.length})</span></div>
+            ${dayTasks.length ? `<div class="task-list">${dayTasks.map((t) => `<div class="task-row"><button class="checkbox-box" onclick="toggleTask('${t.id}')"></button><div class="task-body"><div class="task-badges"><span class="badge badge-quant">${t.subject}</span><span class="task-hours">${t.hours}h</span></div><div class="task-title">${t.title}</div></div></div>`).join('')}</div>` : `<div class="empty-state">No pending topics on this day.</div>`}
+          </section>`;
+      } else if (activeTab === 'weekly') {
+        const wk = WEEKS_META.find((w) => w.week === selectedWeek) || WEEKS_META[0];
+        const wTasks = appState.tasks.filter((t) => t.week === selectedWeek);
+        main.innerHTML = `
+          <section class="card">
+            <div class="week-strip">${WEEKS_META.map((w) => `<button class="week-pill ${w.week === selectedWeek ? 'active' : ''}" onclick="selectedWeek=${w.week};renderApp()"><div class="week-pill-title">W${w.week}</div></button>`).join('')}</div>
+            <div style="margin-top:10px;font-size:14px;font-weight:700;">${wk.label} (${wTasks.length} topics)</div>
+          </section>
+          <section class="card"><div class="task-list">${wTasks.map((t) => `<div class="task-row ${t.completed ? 'done' : ''}"><button class="checkbox-box ${t.completed ? 'checked' : ''}" onclick="toggleTask('${t.id}')">${t.completed ? '✓' : ''}</button><div class="task-body"><div class="task-badges"><span class="badge badge-quant">${t.subject}</span><span class="task-hours">${t.hours}h • ${t.assignedDate}</span></div><div class="task-title">${t.title}</div></div></div>`).join('')}</div></section>`;
+      } else if (activeTab === 'monthly') {
+        const months = ['2026-12', '2027-01', '2027-02', '2027-03'];
+        main.innerHTML = months.map((ym) => {
+          const mt = appState.tasks.filter((t) => t.assignedDate.startsWith(ym));
+          const md = mt.filter((t) => t.completed).length;
+          return `<section class="card"><div class="card-header"><strong>${ym}</strong><span>${md}/${mt.length} done</span></div><div class="progress-track"><div class="progress-fill" style="width:${mt.length ? Math.round((md / mt.length) * 100) : 0}%"></div></div></section>`;
+        }).join('');
+      } else {
+        main.innerHTML = `<section class="card"><div class="card-header"><strong>Due Revisions (${due.length})</strong></div>${due.length ? due.map((r) => `<div class="task-row"><div class="task-body"><span class="badge badge-carried">Day-${r.interval}</span><div class="task-title">${r.task.title}</div></div><button class="btn-emerald" onclick="markRevisionDone('${r.task.id}',${r.interval})">Done</button></div>`).join('') : '<div class="empty-state">No overdue revisions.</div>'}</section>`;
+      }
     }
 
+    function openSetupModal() { document.getElementById('setup-modal').classList.add('open'); }
+    function closeSetupModal() { document.getElementById('setup-modal').classList.remove('open'); toggleResetConfirm(false); }
+    function toggleResetConfirm(s) { document.getElementById('reset-confirm-row').style.display = s ? 'flex' : 'none'; }
+    function executeReset() { appState = buildInitialState(appState); saveState(); closeSetupModal(); renderApp(); showToast('Rebuilt shifted schedule from Dec 21.'); }
     function exportProgressJSON() {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `rbi-2027-backup-${toISO(new Date())}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Offline JSON backup downloaded!');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' }));
+      a.download = `rbi-2027-backup-${getRealToday()}.json`; a.click(); showToast('Backup exported.');
     }
-
-    function handleImportFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
+    function handleImportFile(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
         try {
-          const parsed = JSON.parse(e.target.result);
+          const parsed = JSON.parse(ev.target.result);
           if (parsed && Array.isArray(parsed.tasks)) {
-            appState = parsed;
-            applyTheme();
-            saveState();
-            closeSetupModal();
-            renderApp();
-            showToast('Progress restored from JSON backup!');
-          } else {
-            showToast('Invalid JSON backup file.');
+            appState = buildInitialState(parsed);
+            saveState(); closeSetupModal(); renderApp(); showToast('Imported & shifted from Dec 21.');
           }
-        } catch (err) {
-          showToast('Error reading JSON file.');
-        }
+        } catch (err) { showToast('Invalid JSON.'); }
       };
-      reader.readAsText(file);
-      event.target.value = '';
+      r.readAsText(f); e.target.value = '';
     }
 
-    // Initial render
     renderApp();
   </script>
 </body>
